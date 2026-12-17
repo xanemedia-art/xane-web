@@ -12,7 +12,8 @@ const EXP_PREFIX = "/experiences";
 export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").toLowerCase();
   const { pathname, search } = request.nextUrl;
-  const isExperiencesHost = host.startsWith("experiences.");
+  // xane-experiences.vercel.app is the preview address for Experiences before the real domain is live.
+  const isExperiencesHost = host.startsWith("experiences.") || host.startsWith("xane-experiences.");
 
   if (isExperiencesHost) {
     if (pathname.startsWith(EXP_PREFIX)) {
@@ -28,7 +29,11 @@ export function proxy(request: NextRequest) {
   if (pathname === EXP_PREFIX || pathname.startsWith(EXP_PREFIX + "/")) {
     const isLocal = host.startsWith("localhost") || host.startsWith("127.0.0.1");
     const target = new URL(request.url);
-    target.host = isLocal ? `experiences.${host}` : "experiences.xanemedia.consulting";
+    target.host = isLocal
+      ? `experiences.${host}`
+      : host.endsWith(".vercel.app")
+        ? "xane-experiences.vercel.app"
+        : "experiences.xanemedia.consulting";
     target.pathname = pathname.slice(EXP_PREFIX.length) || "/";
     return NextResponse.redirect(target, 308);
   }
