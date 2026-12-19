@@ -39,7 +39,7 @@ export default function ExpShell({
             ))}
           </nav>
           <div className="grid content-start gap-2 text-sm">
-            <Link href="/partner" className="hover:text-snow">Partner with us</Link>
+            <Link href="/partner" className="hover:text-snow">Request a free call</Link>
             <Link href="/contact" className="hover:text-snow">Contact</Link>
             <Link href="/privacy" className="hover:text-snow">Privacy</Link>
             <Link href="/terms" className="hover:text-snow">Terms</Link>

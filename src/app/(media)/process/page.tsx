@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import MediaShell from "@/components/media/MediaShell";
+import MediaShell, { LinkGrid } from "@/components/media/MediaShell";
+import { Cards, CloseCta, Faqs, Section } from "@/components/copy/Blocks";
+import { mediaPages, mediaHome, mediaFaqs, mediaProcess } from "@/content/copy/media-pages";
 
-export const metadata: Metadata = { title: 'From first call to live system.', description: 'Free call, custom quote, build, launch and support.' };
+const c = mediaPages['process'];
+export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/process" } };
 
 export default function Page() {
+  void mediaFaqs; void mediaProcess; void Cards; void Faqs; void LinkGrid;
   return (
-    <MediaShell eyebrow='Process' title='From first call to live system.' intro='Free call, custom quote, build, launch and support.'>
-      {null}
+    <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
+      <Cards tone="media" items={mediaProcess.items} numbered />
+      {c.sections?.map((s) => (
+        <Section key={s.heading} tone="media" heading={s.heading} body={s.body}>
+          {s.items && <Cards tone="media" items={s.items} />}
+        </Section>
+      ))}
+      <CloseCta tone="media" {...{ href: "/quote", label: "Get a custom quote", heading: mediaHome.close.heading, body: mediaHome.close.body }} />
     </MediaShell>
   );
 }

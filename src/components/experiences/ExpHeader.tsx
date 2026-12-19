@@ -114,7 +114,7 @@ export default function ExpHeader() {
             href="/partner"
             className="hidden min-h-11 items-center rounded-full bg-pine px-5 text-[0.72rem] uppercase tracking-[0.2em] text-snow transition-colors hover:bg-[#2a4d3d] sm:inline-flex"
           >
-            Partner with us
+            Request a free call
           </Link>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Open menu" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-pine/15 text-pine xl:hidden">
@@ -156,7 +156,7 @@ export default function ExpHeader() {
                 </a>
               </nav>
               <Link href="/partner" onClick={() => setOpen(false)} className="mt-6 flex min-h-12 items-center justify-center rounded-full bg-pine text-[0.75rem] uppercase tracking-[0.2em] text-snow">
-                Partner with us
+                Request a free call
               </Link>
               <p className="mt-6 text-center text-xs font-light text-ink-soft">{portfolio.length} properties across the valley</p>
             </SheetContent>

@@ -8,6 +8,7 @@ import TiltCard from "@/components/TiltCard";
 import QuoteForm from "@/components/QuoteForm";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { site, waLink } from "@/lib/site";
+import { mediaFaqs, mediaHome, mediaProcess } from "@/content/copy/media-pages";
 
 const services = [
   {
@@ -39,33 +40,11 @@ const services = [
   },
 ];
 
-const steps = [
-  { no: "01", title: "Free call", body: "We look at your business and tell you honestly what to fix first." },
-  { no: "02", title: "Custom quote", body: "A written plan and price for exactly what you need. No packages, no padding." },
-  { no: "03", title: "Build", body: "We design, build and test, with a working preview you can click through at each stage." },
-  { no: "04", title: "Launch and support", body: "We go live, train your team and stay on call for fixes and the next idea." },
-];
+const steps = mediaProcess.items.map((s, i) => ({ no: String(i + 1).padStart(2, "0"), ...s }));
 
 const clients = ["Kailasha, The Himalayan Village", "Fyra Group", "Himalayan Kothi", "Kriday Villa", "The Aangan", "IAT Himalaya"];
 
-const faqs = [
-  {
-    q: "How much does a website or CRM cost?",
-    a: "Every project gets its own quote, because a five-page website and a booking system with a CRM are very different jobs. Tell us what you need and we'll send a written price.",
-  },
-  {
-    q: "Do you only work with businesses in Himachal?",
-    a: "No. We're based in Kullu and work across Himachal Pradesh and Punjab, and with clients in Utah, USA. Calls and previews work from anywhere.",
-  },
-  {
-    q: "Can you work with the tools we already use?",
-    a: "Usually, yes. We connect websites and CRMs to WhatsApp, Google Sheets, payment gateways and booking platforms you already rely on.",
-  },
-  {
-    q: "Who looks after the site once it's live?",
-    a: "We can. Hosting, updates and fixes can be part of your quote, or we hand everything over to your team with training.",
-  },
-];
+const faqs = mediaFaqs;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -102,17 +81,16 @@ export default function Home() {
           <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-6">
             <div className="pointer-events-auto max-w-3xl">
               <div className="rise">
-                <p className="eyebrow">Web · CRM · Data · Automation</p>
+                <p className="eyebrow">{mediaHome.eyebrow}</p>
               </div>
               <div className="rise" style={{ animationDelay: "0.08s" }}>
                 <h1 className="glitch signal-shadow mt-6 font-display text-[clamp(2.5rem,6.2vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.02em]">
-                  We build the systems your business runs on.
+                  {mediaHome.h1}
                 </h1>
               </div>
               <div className="rise" style={{ animationDelay: "0.16s" }}>
                 <p className="mt-7 max-w-xl text-lg leading-relaxed text-steel sm:text-xl">
-                  Websites, CRMs, databases and automation, engineered in Kullu for businesses that want to run faster.
-                  Every project starts with a custom quote.
+                  {mediaHome.sub}
                 </p>
               </div>
               <div className="rise" style={{ animationDelay: "0.24s" }}>
@@ -122,12 +100,12 @@ export default function Home() {
                       href="#quote"
                       className="inline-flex min-h-14 items-center gap-3 rounded-full bg-signal px-8 font-semibold text-white transition-colors hover:bg-[#ff4a4a]"
                     >
-                      Get a custom quote <span aria-hidden="true">→</span>
+                      {mediaHome.primary} <span aria-hidden="true">→</span>
                     </a>
                   </Magnetic>
                   <Magnetic>
                     <Link href="/services" className="glass inline-flex min-h-14 items-center rounded-full px-8 font-medium text-paper">
-                      See what we build
+                      {mediaHome.secondary}
                     </Link>
                   </Magnetic>
                 </div>
@@ -142,10 +120,11 @@ export default function Home() {
         {/* SERVICES */}
         <section id="services" className="relative mx-auto max-w-7xl px-6 py-28">
           <Reveal>
-            <p className="eyebrow">{"// "}What we build</p>
+            <p className="eyebrow">{"// "}Services</p>
             <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight">
-              Three things, done properly.
+              {mediaHome.services.heading}
             </h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-steel">{mediaHome.services.body}</p>
           </Reveal>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -184,8 +163,8 @@ export default function Home() {
           <Reveal>
             <div className="glass mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl px-7 py-6">
               <p className="max-w-2xl text-steel">
-                <span className="text-paper">Also from our team:</span> brand photo and video shoots, social media, and
-                360° management for hotels and restaurants.
+                <span className="block font-display text-xl text-paper">{mediaHome.difference.heading}</span>
+                <span className="mt-2 block">{mediaHome.difference.body}</span>
               </p>
               <a href={site.experiencesUrl} className="font-mono text-sm uppercase tracking-[0.15em] text-signal hover:text-[#ff6b6b]">
                 Visit Xane Experiences ↗
@@ -200,7 +179,7 @@ export default function Home() {
             <Reveal>
               <p className="eyebrow">{"// "}How it works</p>
               <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight">
-                From first call to live system.
+                {mediaHome.process.heading}
               </h2>
             </Reveal>
             <ol className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
@@ -223,7 +202,7 @@ export default function Home() {
             <Reveal>
               <p className="eyebrow">{"// "}Who we work with</p>
               <h2 className="mt-4 max-w-3xl font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight">
-                Trusted by stays and brands across the valley.
+                {mediaHome.clients.heading}
               </h2>
             </Reveal>
           </div>
@@ -246,7 +225,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-6">
             <Reveal>
               <p className="mt-8 max-w-2xl text-steel">
-                Full case studies are on the way. Ask us on the call and we&apos;ll walk you through the work.
+                {mediaHome.clients.body}
               </p>
             </Reveal>
           </div>
@@ -261,10 +240,9 @@ export default function Home() {
               </div>
               <div>
                 <p className="eyebrow">{"// "}About</p>
-                <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">Born in the mountains. Built for the world.</h2>
+                <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">{mediaHome.about.heading}</h2>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-steel">
-                  Xane Media is a small team in Kullu, Himachal Pradesh, building websites and business systems since{" "}
-                  {site.founded}. We work with businesses across Himachal, Punjab and Utah, USA.
+                  {mediaHome.about.body}
                 </p>
                 <p className="mt-6 font-display text-lg font-semibold">Shalimar Sharma</p>
                 <p className="text-sm text-steel">Founder, Xane Media</p>
@@ -283,10 +261,10 @@ export default function Home() {
             <Reveal>
               <p className="eyebrow">{"// "}Custom quote</p>
               <h2 className="glitch signal-shadow mt-4 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-extrabold leading-[1.05]">
-                Tell us what you need.
+                {mediaHome.close.heading}
               </h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-steel">
-                A few answers and we&apos;ll come back with a written plan and price.
+                {mediaHome.close.body}
               </p>
               <div className="mt-10 grid gap-3 font-mono text-sm">
                 <a href={waLink("Hi Xane Media, I'd like to talk about a project.")} className="text-paper hover:text-signal">
@@ -312,7 +290,7 @@ export default function Home() {
         <section className="mx-auto max-w-4xl px-6 pb-28">
           <Reveal>
             <p className="eyebrow">{"// "}Questions</p>
-            <h2 className="mt-4 font-display text-3xl font-semibold">Before you ask.</h2>
+            <h2 className="mt-4 font-display text-3xl font-semibold">Questions owners ask us</h2>
           </Reveal>
           <div className="mt-10 divide-y divide-line border-y border-line">
             {faqs.map((f) => (

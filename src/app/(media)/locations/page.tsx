@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import MediaShell, { LinkGrid } from "@/components/media/MediaShell";
+import { Cards, CloseCta, Faqs, Section } from "@/components/copy/Blocks";
+import { mediaPages, mediaHome, mediaFaqs, mediaProcess } from "@/content/copy/media-pages";
 import { mediaLocations } from "@/content/sitemap";
-export const metadata: Metadata = { title: 'Where we work.', description: 'From Kullu across Himachal, Punjab and Utah, USA.' };
+const c = mediaPages['locations'];
+export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/locations" } };
 
 export default function Page() {
+  void mediaFaqs; void mediaProcess; void Cards; void Faqs; void LinkGrid;
   return (
-    <MediaShell eyebrow='Locations' title='Where we work.' intro='From Kullu across Himachal, Punjab and Utah, USA.'>
-      {<LinkGrid items={mediaLocations} base="/locations" />}
+    <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
+      <LinkGrid items={mediaLocations} base="/locations" />
+      {c.sections?.map((s) => (
+        <Section key={s.heading} tone="media" heading={s.heading} body={s.body}>
+          {s.items && <Cards tone="media" items={s.items} />}
+        </Section>
+      ))}
+      <CloseCta tone="media" {...{ href: "/quote", label: "Get a custom quote", heading: mediaHome.close.heading, body: mediaHome.close.body }} />
     </MediaShell>
   );
 }

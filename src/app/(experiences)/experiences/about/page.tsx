@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import ExpShell from "@/components/experiences/ExpShell";
+import ExpShell, { ExpLinkGrid } from "@/components/experiences/ExpShell";
+import { Cards, CloseCta, Faqs, Section } from "@/components/copy/Blocks";
+import { expPages, expHome, expFaqs, expProcess } from "@/content/copy/experiences";
 
-export const metadata: Metadata = { title: 'A hospitality team from Kullu.', description: 'Part of Xane Media, focused on hotels, resorts and restaurants.' };
+const c = expPages['about'];
+export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/about" } };
 
 export default function Page() {
+  void expFaqs; void expProcess; void Cards; void Faqs; void ExpLinkGrid;
   return (
-    <ExpShell eyebrow='About' title='A hospitality team from Kullu.' intro='Part of Xane Media, focused on hotels, resorts and restaurants.'>
-      {null}
+    <ExpShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
+
+      {c.sections?.map((s) => <Section key={s.heading} tone="exp" heading={s.heading} body={s.body} />)}
+      <CloseCta tone="exp" {...{ href: "/partner", label: "Request a free call", heading: expHome.close.heading, body: expHome.close.body }} />
     </ExpShell>
   );
 }
