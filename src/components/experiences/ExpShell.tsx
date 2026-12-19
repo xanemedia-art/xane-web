@@ -1,14 +1,7 @@
 import Link from "next/link";
+import ExpHeader, { ExpLogo } from "./ExpHeader";
 import { experiencesServices } from "@/content/sitemap";
 import { site } from "@/lib/site";
-
-const nav = [
-  ["/services", "Services"],
-  ["/portfolio", "Portfolio"],
-  ["/process", "How it works"],
-  ["/about", "About"],
-  ["/insights", "Insights"],
-];
 
 /**
  * Frame for every Xane Experiences page until its real design lands.
@@ -27,22 +20,7 @@ export default function ExpShell({
 }) {
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-pine/10 bg-snow/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <Link href="/" className="flex flex-col items-center leading-none text-pine" aria-label="Xane Experiences home">
-            <span className="text-2xl font-medium tracking-[0.35em]">XΛNE</span>
-            <span className="mt-1 text-[0.55rem] font-light tracking-[0.5em]">EXPERIENCES</span>
-          </Link>
-          <nav aria-label="Main" className="flex flex-wrap gap-6 text-xs uppercase tracking-[0.25em] text-pine/80">
-            {nav.map(([href, label]) => (
-              <Link key={href} href={href} className="hover:text-pine">{label}</Link>
-            ))}
-          </nav>
-          <Link href="/partner" className="inline-flex min-h-11 items-center rounded-full bg-pine px-5 text-xs uppercase tracking-[0.2em] text-snow hover:bg-pine/90">
-            Partner with us
-          </Link>
-        </div>
-      </header>
+      <ExpHeader />
       <main className="mx-auto min-h-[70vh] max-w-7xl px-6 pb-24 pt-20">
         <p className="text-xs uppercase tracking-[0.35em] text-copper-deep">{eyebrow}</p>
         <h1 className="mt-4 max-w-4xl font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-light leading-[1.05] text-pine">{title}</h1>
@@ -52,8 +30,7 @@ export default function ExpShell({
       <footer className="bg-night text-snow/80">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-3">
           <div>
-            <p className="text-xl tracking-[0.35em] text-snow">XΛNE</p>
-            <p className="mt-1 text-[0.6rem] tracking-[0.5em]">EXPERIENCES</p>
+            <div className="inline-block"><ExpLogo light /></div>
             <p className="mt-6 max-w-xs text-sm font-light">Hotel, resort and restaurant management from Kullu, Himachal Pradesh.</p>
           </div>
           <nav aria-label="Services" className="grid content-start gap-2 text-sm">

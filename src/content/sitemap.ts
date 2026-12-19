@@ -67,3 +67,19 @@ export const portfolio: (Entry & { location: string; image: string; instagram?: 
 ];
 
 export const find = (list: Entry[], slug: string) => list.find((e) => e.slug === slug);
+
+/** Menu groups for the Services mega menus. Every slug must exist in its list above. */
+export const mediaServiceGroups: { label: string; slugs: string[] }[] = [
+  { label: "Build", slugs: ["web-development", "ecommerce-websites", "landing-pages", "website-maintenance-hosting"] },
+  { label: "Systems", slugs: ["crm-development", "database-management", "custom-apps", "business-automation"] },
+  { label: "Grow", slugs: ["seo-google-business-profile", "performance-marketing", "social-media", "consulting"] },
+  { label: "Brand", slugs: ["brand-production", "branding-logo-design"] },
+];
+
+export const experiencesServiceGroups: { label: string; slugs: string[] }[] = [
+  { label: "Run", slugs: ["hotel-resort-management", "restaurant-management", "hotel-automation", "restaurant-automation"] },
+  { label: "Grow", slugs: ["hotel-marketing", "restaurant-marketing", "booking-websites", "hospitality-shoots"] },
+];
+
+export const grouped = (list: Entry[], groups: { label: string; slugs: string[] }[]) =>
+  groups.map((g) => ({ label: g.label, items: g.slugs.map((s) => find(list, s)!).filter(Boolean) }));

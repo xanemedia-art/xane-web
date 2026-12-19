@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Unbounded } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
+import { robotsMeta } from "@/lib/seo";
 import "../globals.css";
 
 const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: ["400", "600", "800"] });
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og.jpg", width: 1104, height: 580 }],
   },
   alternates: { canonical: "/" },
+  robots: robotsMeta,
 };
 
 export const viewport: Viewport = {
@@ -34,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${geist.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="en" data-site="media" className={`${unbounded.variable} ${geist.variable} ${jetbrains.variable} antialiased`}>
       <body className="min-h-screen overflow-x-hidden bg-void font-sans text-paper">
         <SmoothScroll />
         <Cursor />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/Header";
 import Logo from "@/components/Logo";
-import { mediaServices } from "@/content/sitemap";
+import { mediaIndustries, mediaLocations, mediaServices } from "@/content/sitemap";
 import { site } from "@/lib/site";
 
 /**
@@ -36,7 +36,7 @@ export default function MediaShell({
 export function MediaFooter() {
   return (
     <footer className="border-t border-line bg-graphite/60">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-4">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 lg:grid-cols-5">
         <div>
           <Logo className="text-2xl" />
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-steel">Estd. {site.founded} · Kullu</p>
@@ -53,6 +53,16 @@ export function MediaFooter() {
             <Link key={s.slug} href={`/services/${s.slug}`} className="hover:text-paper">{s.title}</Link>
           ))}
         </nav>
+        <nav aria-label="Industries and locations" className="grid content-start gap-2 text-sm text-steel">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-paper">Industries</p>
+          {mediaIndustries.map((i) => (
+            <Link key={i.slug} href={`/industries/${i.slug}`} className="hover:text-paper">{i.title}</Link>
+          ))}
+          <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-paper">Where we work</p>
+          {mediaLocations.map((l) => (
+            <Link key={l.slug} href={`/locations/${l.slug}`} className="hover:text-paper">{l.title}</Link>
+          ))}
+        </nav>
         <nav aria-label="Company" className="grid content-start gap-2 text-sm text-steel">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-paper">Company</p>
           {[
@@ -62,6 +72,7 @@ export function MediaFooter() {
             <Link key={href} href={href} className="hover:text-paper">{label}</Link>
           ))}
           <a href={site.experiencesUrl} className="hover:text-paper">Xane Experiences ↗</a>
+          <a href={site.instagram} className="hover:text-paper">Instagram ↗</a>
         </nav>
       </div>
       <address className="border-t border-line px-6 py-6 text-center font-mono text-xs not-italic text-steel/80">
