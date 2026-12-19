@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import MediaShell, { LinkGrid } from "@/components/media/MediaShell";
-import { Cards, Faqs, Section } from "@/components/copy/Blocks";
-import { mediaPages, mediaFaqs, mediaProcess } from "@/content/copy/media-pages";
+import Link from "next/link";
+import { Check } from "lucide-react";
+import MediaShell from "@/components/media/MediaShell";
+import { mediaPages } from "@/content/copy/media-pages";
 
-const c = mediaPages['thank-you'];
-export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/thank-you" } };
+const c = mediaPages["thank-you"];
+export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, robots: { index: false } };
 
 export default function Page() {
-  void mediaFaqs; void mediaProcess; void Cards; void Faqs; void LinkGrid;
   return (
-    <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
-
-      {c.sections?.map((s) => (
-        <Section key={s.heading} tone="media" heading={s.heading} body={s.body}>
-          {s.items && <Cards tone="media" items={s.items} />}
-        </Section>
-      ))}
-
+    <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub} aside={
+      <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-signal text-white shadow-[0_0_80px_rgb(255_46_46/0.45)]">
+        <Check className="size-14" aria-hidden="true" />
+      </span>
+    }>
+      <div className="flex flex-wrap gap-3 border-t border-line pt-12">
+        <Link href="/services" className="inline-flex min-h-12 items-center rounded-full border border-line px-6 hover:border-paper/40">See our services</Link>
+        <Link href="/work" className="inline-flex min-h-12 items-center rounded-full border border-line px-6 hover:border-paper/40">See our clients</Link>
+      </div>
     </MediaShell>
   );
 }

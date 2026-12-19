@@ -1,0 +1,11 @@
+# Graphify: map our own code, content and docs only
+node_modules/
+.next/
+.vercel/
+.copy-lint/
+.claude/skills/
+public/
+graphify-out/
+*.lock
+package-lock.json
+next-env.d.ts

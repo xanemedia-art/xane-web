@@ -5,28 +5,53 @@ import { mediaIndustries, mediaLocations, mediaServices } from "@/content/sitema
 import { site } from "@/lib/site";
 
 /**
- * Frame for every Xane Media inner page until its real design lands.
- * Phase 0 skeleton: header, a titled section, and a footer with every link.
+ * Frame for Xane Media inner pages: header, a hero (breadcrumb, h1, sub-line,
+ * optional visual on the right), the page body, footer. `eyebrow` is shown as
+ * the breadcrumb trail, never as a label above the heading.
  */
 export default function MediaShell({
   eyebrow,
+  crumbHref,
   title,
   intro,
+  aside,
   children,
 }: {
   eyebrow: string;
+  crumbHref?: string;
   title: string;
   intro?: string;
+  aside?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <>
       <Header />
-      <main className="mx-auto min-h-[70vh] max-w-7xl px-6 pb-24 pt-40">
-        <p className="eyebrow">{`// ${eyebrow}`}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[1.05]">{title}</h1>
-        {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-steel">{intro}</p>}
-        <div className="mt-12">{children}</div>
+      <main>
+        <section className="relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-24 h-[32rem] w-[32rem] rounded-full bg-signal/12 blur-[140px]" />
+          <div className={`relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 ${aside ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}>
+            <div>
+              <nav aria-label="Breadcrumb" className="rise mb-6 text-sm text-steel">
+                <Link href="/" className="hover:text-paper">Home</Link>
+                <span aria-hidden="true" className="mx-2">/</span>
+                {crumbHref ? (
+                  <Link href={crumbHref} className="hover:text-paper">{eyebrow}</Link>
+                ) : (
+                  <span className="text-paper/80">{eyebrow}</span>
+                )}
+              </nav>
+              <h1 className="rise max-w-4xl text-balance font-display text-[clamp(2.3rem,5vw,4.4rem)] font-extrabold leading-[1.03] tracking-[-0.025em]" style={{ animationDelay: "0.05s" }}>
+                {title}
+              </h1>
+              {intro && (
+                <p className="rise mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-steel" style={{ animationDelay: "0.1s" }}>{intro}</p>
+              )}
+            </div>
+            {aside && <div className="rise" style={{ animationDelay: "0.15s" }}>{aside}</div>}
+          </div>
+        </section>
+        <div className="mx-auto w-full max-w-7xl px-6 pb-24">{children}</div>
       </main>
       <MediaFooter />
     </>
