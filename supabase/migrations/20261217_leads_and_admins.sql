@@ -57,3 +57,8 @@ create policy "admins update leads" on public.leads
   for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "admins delete leads" on public.leads
   for delete to authenticated using ((select private.is_admin()));
+
+-- 2026-12-20: quote form fields
+alter table public.leads
+  add column budget text check (char_length(budget) <= 80),
+  add column website text check (char_length(website) <= 300);

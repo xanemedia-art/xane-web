@@ -1,27 +1,67 @@
 import type { Metadata } from "next";
-import MediaShell, { LinkGrid } from "@/components/media/MediaShell";
-import { Cards, CloseCta, Faqs, Section } from "@/components/copy/Blocks";
-import { mediaPages, mediaHome, mediaFaqs, mediaProcess } from "@/content/copy/media-pages";
+import { MapPin, MessageCircle, Mail, Phone, Clock } from "lucide-react";
+import Header from "@/components/Header";
+import ContactForm from "@/components/media/ContactForm";
+import { MediaFooter } from "@/components/media/MediaShell";
+import { Container } from "@/components/media/Kit";
+import { mediaPages } from "@/content/copy/media-pages";
 import { site, waLink } from "@/lib/site";
-const c = mediaPages['contact'];
+
+const c = mediaPages.contact;
 export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/contact" } };
 
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  mainEntity: {
+    "@type": "ProfessionalService",
+    name: site.name,
+    telephone: site.phone,
+    email: site.email,
+    openingHours: "Mo-Su 00:00-23:59",
+    address: { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postal, addressCountry: site.address.country },
+  },
+};
+
 export default function Page() {
-  void mediaFaqs; void mediaProcess; void Cards; void Faqs; void LinkGrid;
+  const rows = [
+    { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Media, I'd like to talk about a project.") },
+    { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
+    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { icon: MapPin, label: "Office", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
+    { icon: Clock, label: "Hours", value: "Open 24 hours, visits by appointment" },
+  ];
   return (
-    <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
-      <ul className="grid gap-3 font-mono text-lg">
-        <li><a href={waLink("Hi Xane Media, I'd like to talk about a project.")} className="hover:text-signal">WhatsApp · {site.phone}</a></li>
-        <li><a href={site.phoneHref} className="hover:text-signal">Call · {site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`} className="hover:text-signal">Email · {site.email}</a></li>
-        <li><a href={site.mapsUrl} className="hover:text-signal">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal} ↗</a></li>
-      </ul>
-      {c.sections?.map((s) => (
-        <Section key={s.heading} tone="media" heading={s.heading} body={s.body}>
-          {s.items && <Cards tone="media" items={s.items} />}
-        </Section>
-      ))}
-      <CloseCta tone="media" {...{ href: "/quote", label: "Get a custom quote", heading: mediaHome.close.heading, body: mediaHome.close.body }} />
-    </MediaShell>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Header />
+      <main>
+        <Container className="grid gap-14 pb-28 pt-36 sm:pt-44 lg:grid-cols-2">
+          <div>
+            <h1 className="rise text-balance font-display text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-[1.03] tracking-[-0.025em]">{c.h1}</h1>
+            <p className="rise mt-6 max-w-md text-lg leading-relaxed text-steel" style={{ animationDelay: "0.1s" }}>{c.sub}</p>
+            <dl className="mt-12 divide-y divide-line border-y border-line">
+              {rows.map(({ icon: Icon, label, value, href }) => (
+                <div key={label} className="flex items-start gap-4 py-5">
+                  <Icon className="mt-0.5 size-5 shrink-0 text-signal" aria-hidden="true" />
+                  <div>
+                    <dt className="text-sm text-steel">{label}</dt>
+                    <dd className="mt-1 text-lg">
+                      {href ? <a href={href} className="underline-offset-4 hover:text-signal hover:underline">{value}</a> : value}
+                    </dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="glass self-start rounded-[2rem] p-6 sm:p-10">
+            <h2 className="font-display text-2xl font-semibold">Send a message</h2>
+            <p className="mb-8 mt-2 text-sm text-steel">For a project, the <a href="/quote" className="text-signal underline-offset-4 hover:underline">quote form</a> gets you a faster answer.</p>
+            <ContactForm />
+          </div>
+        </Container>
+      </main>
+      <MediaFooter />
+    </>
   );
 }
