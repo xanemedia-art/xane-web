@@ -241,3 +241,10 @@ Row Level Security: the public can **insert** leads only; only signed-in admins 
 - One theme per site. No light/dark switch.
 - Every page works at 390 px, meets WCAG AA contrast, and turns motion off for reduced-motion users.
 - Skill scripts and hooks are read before they're enabled; nothing auto-runs without your OK.
+
+---
+
+## Phase status (updated 20 Dec 2026)
+- Done: 0 Setup, 1 Foundations, 2 Copy, 3 Media templates, 4 Media remaining, 5 Experiences templates.
+- Phase 5 is pushed to GitHub but not yet deployed to Vercel.
+- Next: Phase 6 (Experiences remaining: who-we-work-with, process, about, contact, insights), then 7 Backend/admin.
