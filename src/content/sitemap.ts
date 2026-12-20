@@ -34,8 +34,9 @@ export const mediaLocations: Entry[] = [
   { slug: "kullu", title: "Kullu", summary: "Our home base." },
   { slug: "manali", title: "Manali", summary: "Hotels, cafés and local brands." },
   { slug: "mandi", title: "Mandi", summary: "Businesses across Mandi district." },
-  { slug: "himachal-pradesh", title: "Himachal Pradesh", summary: "Across the state." },
-  { slug: "punjab", title: "Punjab", summary: "Clients across Punjab." },
+  { slug: "himachal-pradesh", title: "Himachal Pradesh", summary: "Across Shimla, Dharamshala, Solan and the hills." },
+  { slug: "uttarakhand", title: "Uttarakhand", summary: "Dehradun, Rishikesh, Haridwar, Mussoorie and Nainital." },
+  { slug: "punjab", title: "Punjab", summary: "Chandigarh, Mohali, Ludhiana, Amritsar and Jalandhar." },
   { slug: "utah-usa", title: "Utah, USA", summary: "Websites, apps and CRMs for US businesses." },
 ];
 

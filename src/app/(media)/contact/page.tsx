@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MapPin, MessageCircle, Mail, Phone, Clock } from "lucide-react";
+import { MapPin, Mail, Phone, Clock } from "lucide-react";
+import { BrandIcon } from "@/components/BrandLogo";
 import Header from "@/components/Header";
 import ContactForm from "@/components/media/ContactForm";
 import { MediaFooter } from "@/components/media/MediaShell";
@@ -25,11 +26,11 @@ const ld = {
 
 export default function Page() {
   const rows = [
-    { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Media, I'd like to talk about a project.") },
-    { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: MapPin, label: "Office", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
-    { icon: Clock, label: "Hours", value: "Open 24 hours, visits by appointment" },
+    { brand: "whatsapp" as const, icon: null, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Media, I'd like to talk about a project.") },
+    { brand: null, icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
+    { brand: null, icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+    { brand: "google-maps" as const, icon: MapPin, label: "Office (Google Maps)", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
+    { brand: null, icon: Clock, label: "Hours", value: "Open 24 hours, visits by appointment" },
   ];
   return (
     <>
@@ -38,14 +39,18 @@ export default function Page() {
       <main>
         <Container className="grid gap-14 pb-28 pt-36 sm:pt-44 lg:grid-cols-2">
           <div>
-            <h1 className="rise text-balance font-display text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-[1.03] tracking-[-0.025em]">{c.h1}</h1>
+            <h1 className="rise text-balance font-display text-[clamp(2.4rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.03em]">{c.h1}</h1>
             <p className="rise mt-6 max-w-md text-lg leading-relaxed text-steel" style={{ animationDelay: "0.1s" }}>{c.sub}</p>
             <dl className="mt-12 divide-y divide-line border-y border-line">
-              {rows.map(({ icon: Icon, label, value, href }) => (
+              {rows.map(({ brand, icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-start gap-4 py-5">
-                  <Icon className="mt-0.5 size-5 shrink-0 text-signal" aria-hidden="true" />
+                  {brand ? (
+                    <BrandIcon brand={brand} size={20} className="mt-0.5" />
+                  ) : (
+                    Icon && <Icon className="mt-0.5 size-5 shrink-0 text-signal" aria-hidden="true" />
+                  )}
                   <div>
-                    <dt className="text-sm text-steel">{label}</dt>
+                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">{label}</dt>
                     <dd className="mt-1 text-lg">
                       {href ? <a href={href} className="underline-offset-4 hover:text-signal hover:underline">{value}</a> : value}
                     </dd>
@@ -54,7 +59,7 @@ export default function Page() {
               ))}
             </dl>
           </div>
-          <div className="glass self-start rounded-[2rem] p-6 sm:p-10">
+          <div className="glass self-start rounded-2xl p-6 sm:p-10">
             <h2 className="font-display text-2xl font-semibold">Send a message</h2>
             <p className="mb-8 mt-2 text-sm text-steel">For a project, the <a href="/quote" className="text-signal underline-offset-4 hover:underline">quote form</a> gets you a faster answer.</p>
             <ContactForm />

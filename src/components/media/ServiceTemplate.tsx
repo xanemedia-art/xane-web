@@ -4,13 +4,16 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { Container, GhostButton, PrimaryButton, SectionHead } from "@/components/media/Kit";
-import { Mock } from "@/components/media/Mocks";
+import { AutomationMock, BrowserMock, CrmMock, EcommerceMock, Mock, SearchMock } from "@/components/media/Mocks";
+import { ToolBadge } from "@/components/BrandLogo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { groupMeta } from "@/content/media-groups";
+import { mediaServiceProblemImage } from "@/content/media-service-images";
 import type { ServiceCopy } from "@/content/copy/types";
 import type { Entry } from "@/content/sitemap";
 import { mediaHome } from "@/content/copy/media-pages";
 import { site } from "@/lib/site";
+import { areaServedSchema } from "@/lib/seo";
 
 /**
  * One layout for all 14 Xane Media services. Screens:
@@ -19,6 +22,17 @@ import { site } from "@/lib/site";
  */
 export default function ServiceTemplate({ slug, group, c, related }: { slug: string; group: string; c: ServiceCopy; related: Entry[] }) {
   const g = groupMeta[group];
+  const problemImg = mediaServiceProblemImage[slug] ?? { src: g.image, alt: g.alt };
+  const renderHeroVisual = () => {
+    if (slug === "business-automation") return <AutomationMock />;
+    if (slug === "ecommerce-websites") return <EcommerceMock />;
+    if (slug === "web-development" || slug === "landing-pages" || slug === "website-maintenance-hosting") {
+      return <BrowserMock image={problemImg.src} />;
+    }
+    if (slug === "crm-development" || slug === "database-management" || slug === "custom-apps") return <CrmMock />;
+    if (slug === "seo-google-business-profile" || slug === "performance-marketing") return <SearchMock />;
+    return <Mock kind="photo" image={problemImg.src} alt={problemImg.alt} />;
+  };
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -27,7 +41,7 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
         name: c.h1,
         description: c.metaDescription,
         serviceType: c.metaTitle,
-        areaServed: ["Himachal Pradesh", "Punjab", "Utah"],
+        areaServed: areaServedSchema,
         provider: { "@type": "ProfessionalService", name: site.name, url: site.url, telephone: site.phone },
         url: `${site.url}/services/${slug}`,
       },
@@ -38,8 +52,9 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Services", item: `${site.url}/services` },
-          { "@type": "ListItem", position: 2, name: c.h1, item: `${site.url}/services/${slug}` },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+          { "@type": "ListItem", position: 3, name: c.h1, item: `${site.url}/services/${slug}` },
         ],
       },
     ],
@@ -70,7 +85,7 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
               </div>
             </div>
             <div className="rise" style={{ animationDelay: "0.2s" }}>
-              <Mock kind={g.mock} image={g.image} alt={g.alt} />
+              {renderHeroVisual()}
             </div>
           </Container>
         </section>
@@ -82,8 +97,8 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
               <SectionHead heading={c.problem.heading} body={c.problem.body} />
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line">
-                <Image src={g.image} alt={g.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line-strong">
+                <Image src={problemImg.src} alt={problemImg.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               </div>
             </Reveal>
           </Container>
@@ -137,9 +152,9 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
               {c.tools && (
                 <div className="mt-10">
                   <h3 className="text-sm font-medium text-paper">Tools and platforms we use</h3>
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  <ul className="mt-4 flex flex-wrap gap-2.5">
                     {c.tools.map((t) => (
-                      <li key={t} className="rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm text-paper/90">{t}</li>
+                      <ToolBadge key={t} label={t} tone="media" />
                     ))}
                   </ul>
                 </div>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ExpServiceTemplate from "@/components/experiences/ExpServiceTemplate";
 import { experiencesServiceGroups, experiencesServices, find } from "@/content/sitemap";
 import { expServiceCopy } from "@/content/copy/experiences";
+import { expServiceKeywords } from "@/lib/seo";
 
 export function generateStaticParams() {
   return experiencesServices.map((e) => ({ slug: e.slug }));
@@ -11,7 +12,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/experiences/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = expServiceCopy[slug];
-  return c ? { title: { absolute: `${c.metaTitle} | Xane Experiences` }, description: c.metaDescription, alternates: { canonical: `/services/${slug}` } } : {};
+  const fullTitle = c ? `${c.metaTitle} | Xane Experiences` : "";
+  return c
+    ? {
+        title: { absolute: fullTitle },
+        description: c.metaDescription,
+        keywords: expServiceKeywords[slug] ?? [],
+        openGraph: {
+          title: fullTitle,
+          description: c.metaDescription,
+          url: `/services/${slug}`,
+          type: "website",
+        },
+        alternates: { canonical: `/services/${slug}` },
+      }
+    : {};
 }
 
 export default async function Page({ params }: PageProps<"/experiences/services/[slug]">) {

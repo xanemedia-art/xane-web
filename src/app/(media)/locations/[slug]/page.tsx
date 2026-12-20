@@ -16,7 +16,29 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/locations/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const c = mediaLocationCopy[slug];
-  return c ? { title: c.h1, description: c.metaDescription, alternates: { canonical: `/locations/${slug}` } } : {};
+  const label = mediaLocations.find((l) => l.slug === slug)?.title ?? slug;
+  return c
+    ? {
+        title: c.h1,
+        description: c.metaDescription,
+        keywords: [
+          `website development ${label}`,
+          `CRM development ${label}`,
+          `WhatsApp automation ${label}`,
+          `social media marketing ${label}`,
+          `brand shoot ${label}`,
+          `local SEO ${label}`,
+          `Xane Media ${label}`,
+        ],
+        openGraph: {
+          title: `${c.h1} | Xane Media`,
+          description: c.metaDescription,
+          url: `/locations/${slug}`,
+          type: "website",
+        },
+        alternates: { canonical: `/locations/${slug}` },
+      }
+    : {};
 }
 
 export default async function Page({ params }: PageProps<"/locations/[slug]">) {
@@ -25,8 +47,40 @@ export default async function Page({ params }: PageProps<"/locations/[slug]">) {
   const v = locationVisual[slug];
   if (!c || !v) notFound();
   const others = mediaLocations.filter((l) => l.slug !== slug);
+  const label = mediaLocations.find((l) => l.slug === slug)?.title ?? slug;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        name: `${site.name} — ${label}`,
+        url: `${site.url}/locations/${slug}`,
+        telephone: site.phone,
+        email: site.email,
+        areaServed: label,
+        description: c.metaDescription,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.address.street,
+          addressLocality: site.address.city,
+          addressRegion: site.address.region,
+          postalCode: site.address.postal,
+          addressCountry: site.address.country,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Locations", item: `${site.url}/locations` },
+          { "@type": "ListItem", position: 3, name: label, item: `${site.url}/locations/${slug}` },
+        ],
+      },
+    ],
+  };
   return (
     <MediaShell eyebrow="Locations" crumbHref="/locations" title={c.h1} intro={c.sub} aside={<Mock kind={v.mock} image={v.image} alt={v.alt} />}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Section tone="media" heading="Working in this area" body={c.body}>
         <a href={site.mapsUrl} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-sm hover:border-paper/40">
           <MapPin className="size-4 text-signal" aria-hidden="true" />

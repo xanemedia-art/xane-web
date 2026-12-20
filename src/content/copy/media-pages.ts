@@ -136,11 +136,17 @@ export const mediaLocationCopy: Record<string, { h1: string; sub: string; body: 
     body: "Our service area covers the Kullu and Parvati valleys and the rest of the state. Hospitality clients include Kailasha near Kasol and Himalayan Kothi in Kais.",
     metaDescription: "Websites, CRMs, automation and brand shoots for businesses across Himachal Pradesh, from Xane Media's office in Kullu.",
   },
+  uttarakhand: {
+    h1: "Web development, CRMs and WhatsApp automation in Uttarakhand",
+    sub: "Websites, custom CRMs, WhatsApp automation, social media and brand shoots for businesses and resorts across Dehradun, Rishikesh, Haridwar, Mussoorie and Nainital.",
+    body: "From our Kullu studio we work remotely with Uttarakhand founders, clinics, retreats and boutique hotels on weekly calls and live preview links. Our production crew travels across Dehradun, Rishikesh and Mussoorie for brand and hospitality shoots.",
+    metaDescription: "Website development, CRM development, WhatsApp automation, local SEO, social media and brand shoots for Dehradun, Rishikesh, Mussoorie and Uttarakhand businesses by Xane Media.",
+  },
   punjab: {
-    h1: "Web development for businesses in Punjab",
-    sub: "Websites, CRMs, Meta ads and automation for Punjab businesses, run from our Kullu office.",
-    body: "Most work runs on calls, WhatsApp and online previews. Our crew travels to Punjab for photo and video shoots.",
-    metaDescription: "Websites, CRMs, Meta ads, automation and shoots for businesses in Punjab, from Xane Media.",
+    h1: "Web development, CRMs and automation for businesses in Punjab",
+    sub: "Websites, CRMs, Meta ads, local SEO and WhatsApp automation for Chandigarh, Mohali, Ludhiana, Amritsar and Jalandhar businesses.",
+    body: "Most work runs smoothly on calls, WhatsApp and live online previews. Our crew travels across Chandigarh, Ludhiana and Amritsar for photo, video and product shoots.",
+    metaDescription: "Websites, custom CRMs, WhatsApp automation, Meta ads, social media and shoots for Chandigarh, Mohali, Ludhiana, Amritsar and Punjab businesses, from Xane Media.",
   },
   "utah-usa": {
     h1: "Web development and CRMs for Utah businesses",
@@ -173,11 +179,11 @@ export const mediaPages: Record<string, SimplePage> = {
     sub: "Five kinds of business we know well, and the systems each one usually needs.",
   },
   locations: {
-    metaTitle: "Where we work",
-    metaDescription: "Xane Media works from Kullu with businesses across Himachal Pradesh, Punjab and Utah, USA.",
+    metaTitle: "Where we work — Himachal Pradesh, Uttarakhand, Punjab & Utah",
+    metaDescription: "Xane Media works from Kullu with businesses across Himachal Pradesh, Uttarakhand (Dehradun, Rishikesh, Mussoorie), Punjab (Chandigarh, Ludhiana, Amritsar) and Utah, USA.",
     eyebrow: "Locations",
     h1: "Where we work",
-    sub: "Based in Dhalpur, Kullu. Working across Himachal Pradesh, Punjab and Utah, USA.",
+    sub: "Based in Dhalpur, Kullu. Working across Himachal Pradesh, Uttarakhand, Punjab and Utah, USA.",
   },
   process: {
     metaTitle: "How we work",

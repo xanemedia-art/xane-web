@@ -13,17 +13,25 @@ export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescr
 export default function Page() {
   return (
     <ExpShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
-      <ul className="grid gap-x-6 gap-y-14 border-t border-pine/10 pt-16 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-6 gap-y-14 pt-12 sm:grid-cols-2 lg:grid-cols-3">
         {portfolio.map((p, i) => (
-          <li key={p.slug} className={i % 3 === 1 ? "lg:mt-16" : ""}>
+          <li key={p.slug} className={i % 3 === 1 ? "lg:mt-14" : ""}>
             <Reveal delay={(i % 3) * 0.06}>
               <Link href={`/portfolio/${p.slug}`} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem]">
-                  <Image src={p.image} alt={p.title} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-pine/10 bg-stone/25">
+                  <Image
+                    src={p.image}
+                    alt={p.title}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-[1.15s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.045]"
+                  />
                 </div>
-                <p className="mt-5 text-[0.68rem] uppercase tracking-[0.28em] text-copper-deep">{p.location}</p>
-                <h2 className="mt-2 font-serif text-2xl text-pine transition-colors group-hover:text-copper-deep">{p.title}</h2>
-                <p className="mt-2 font-light text-ink-soft">{p.summary}</p>
+                <p className="exp-kicker mt-5">{p.location}</p>
+                <h2 className="mt-1.5 font-serif text-2xl font-normal text-pine transition-colors group-hover:text-copper-deep">
+                  {p.title}
+                </h2>
+                <p className="mt-1.5 text-sm font-light leading-relaxed text-ink-soft">{p.summary}</p>
               </Link>
             </Reveal>
           </li>

@@ -12,6 +12,7 @@ import { expHome } from "@/content/copy/experiences";
 import { expServiceImage } from "@/content/exp-visuals";
 import { portfolio } from "@/content/sitemap";
 import { site } from "@/lib/site";
+import { areaServedSchema } from "@/lib/seo";
 
 /**
  * One layout for the 8 Experiences services. Photographs of real client
@@ -27,11 +28,20 @@ export default function ExpServiceTemplate({ slug, group, c, related }: { slug: 
         "@type": "Service",
         name: c.h1,
         description: c.metaDescription,
-        areaServed: ["Kullu", "Manali", "Himachal Pradesh"],
+        areaServed: areaServedSchema,
         audience: { "@type": "BusinessAudience", name: "Hotel, resort and restaurant owners" },
-        provider: { "@type": "ProfessionalService", name: "Xane Experiences", telephone: site.phone },
+        provider: { "@type": "ProfessionalService", name: "Xane Experiences", url: site.experiencesUrl, telephone: site.phone },
+        url: `${site.experiencesUrl}/services/${slug}`,
       },
       { "@type": "FAQPage", mainEntity: c.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${site.experiencesUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${site.experiencesUrl}/services` },
+          { "@type": "ListItem", position: 3, name: c.h1, item: `${site.experiencesUrl}/services/${slug}` },
+        ],
+      },
     ],
   };
 

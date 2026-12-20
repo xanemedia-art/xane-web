@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { BrandIcon } from "@/components/BrandLogo";
 import ExpShell from "@/components/experiences/ExpShell";
 import PartnerForm from "@/components/experiences/PartnerForm";
 import { expPages } from "@/content/copy/experiences";
@@ -10,10 +11,10 @@ const c = expPages.contact;
 export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/contact" } };
 
 const ways = [
-  { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Experiences, I'd like to talk about my property."), lead: true },
-  { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: MapPin, label: "Office", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
+  { brand: "whatsapp" as const, icon: null, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Experiences, I'd like to talk about my property."), lead: true },
+  { brand: null, icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
+  { brand: null, icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { brand: "google-maps" as const, icon: MapPin, label: "Office (Google Maps)", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
 ];
 
 export default function Page() {
@@ -25,10 +26,14 @@ export default function Page() {
             <li key={w.label}>
               <a
                 href={w.href}
-                className={`group flex min-h-20 items-center gap-4 rounded-3xl border p-5 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgb(31_58_46/0.45)] sm:p-6 ${w.lead ? "border-pine bg-pine text-snow" : "border-pine/10 bg-white text-pine hover:border-pine/25"}`}
+                className={`group flex min-h-20 items-center gap-4 rounded-2xl border p-5 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgb(23_43_34/0.35)] sm:p-6 ${w.lead ? "border-pine bg-pine text-snow" : "border-pine/10 bg-linen text-pine hover:border-copper/40"}`}
               >
-                <span className={`flex size-12 shrink-0 items-center justify-center rounded-full ${w.lead ? "bg-snow/15" : "bg-pine/5"}`}>
-                  <w.icon aria-hidden="true" className={`size-5 ${w.lead ? "text-snow" : "text-copper-deep"}`} />
+                <span className={`flex size-12 shrink-0 items-center justify-center rounded-full ${w.lead ? "bg-snow/12" : "bg-pine/5"}`}>
+                  {w.brand ? (
+                    <BrandIcon brand={w.brand} size={20} />
+                  ) : (
+                    w.icon && <w.icon aria-hidden="true" className="size-5 text-copper-deep" />
+                  )}
                 </span>
                 <span className="min-w-0">
                   <span className={`block text-[0.68rem] uppercase tracking-[0.28em] ${w.lead ? "text-snow/70" : "text-copper-deep"}`}>{w.label}</span>
