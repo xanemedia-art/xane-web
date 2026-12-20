@@ -136,6 +136,15 @@ html.lenis body {
   animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Experiences: one slow cloud */
+@keyframes drift {
+  from { transform: translateX(-20vw); }
+  to { transform: translateX(110vw); }
+}
+.exp-cloud {
+  animation: drift 60s linear infinite;
+}
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -156,6 +165,9 @@ html.lenis body {
 @media (prefers-reduced-motion: reduce) {
   .flow-pulse {
     display: none;
+  }
+  .exp-cloud {
+    animation: none;
   }
   .glitch:hover,
   .marquee,

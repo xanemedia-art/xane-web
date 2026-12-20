@@ -12,12 +12,12 @@ type Tone = "media" | "exp";
 const t = (tone: Tone) =>
   tone === "media"
     ? { h2: "text-balance font-display text-[clamp(1.8rem,3.6vw,2.8rem)] font-semibold leading-[1.08] tracking-[-0.02em]", muted: "text-steel", card: "glass rounded-3xl p-6", label: "font-mono text-xs uppercase tracking-[0.15em] text-signal", link: "text-signal hover:text-[#ff6b6b]" }
-    : { h2: "font-serif text-3xl font-light text-pine sm:text-4xl", muted: "text-ink-soft font-light", card: "rounded-3xl border border-pine/10 bg-white p-6", label: "text-xs uppercase tracking-[0.3em] text-copper-deep", link: "text-copper-deep hover:text-pine" };
+    : { h2: "text-balance font-serif text-[clamp(2rem,4vw,3.2rem)] font-light leading-[1.08] text-pine", muted: "text-ink-soft font-light", card: "rounded-3xl border border-pine/10 bg-white p-6", label: "text-xs uppercase tracking-[0.3em] text-copper-deep", link: "text-copper-deep hover:text-pine" };
 
 export function Section({ tone, heading, body, children }: { tone: Tone; heading: string; body?: string; children?: React.ReactNode }) {
   const s = t(tone);
   return (
-    <section className={tone === "media" ? "border-t border-line py-16 sm:py-20" : "py-12"}>
+    <section className={tone === "media" ? "border-t border-line py-16 sm:py-20" : "border-t border-pine/10 py-16 sm:py-20"}>
       <h2 className={s.h2}>{heading}</h2>
       {body && <p className={`mt-4 max-w-2xl text-lg leading-relaxed ${s.muted}`}>{body}</p>}
       {children && <div className="mt-8">{children}</div>}
@@ -27,6 +27,19 @@ export function Section({ tone, heading, body, children }: { tone: Tone; heading
 
 export function Cards({ tone, items, numbered = false }: { tone: Tone; items: Item[]; numbered?: boolean }) {
   const s = t(tone);
+  if (tone === "exp") {
+    return (
+      <ol className={`grid gap-x-12 gap-y-10 ${items.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+        {items.map((i, n) => (
+          <li key={i.title} className="border-t border-pine/15 pt-6">
+            {numbered && <span className="mb-4 block font-serif text-4xl font-light italic text-copper">{n + 1}</span>}
+            <h3 className="font-serif text-2xl text-pine">{i.title}</h3>
+            <p className="mt-2 font-light leading-relaxed text-ink-soft">{i.body}</p>
+          </li>
+        ))}
+      </ol>
+    );
+  }
   if (tone === "media") {
     return (
       <ol className={`grid gap-x-12 gap-y-10 ${items.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
@@ -89,7 +102,6 @@ export function Related({ tone, items, base }: { tone: Tone; items: Entry[]; bas
 }
 
 export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; heading: string; body: string; href: string; label: string }) {
-  const s = t(tone);
   if (tone === "media") {
     return (
       <section className="relative mt-8 overflow-hidden rounded-[2.5rem] border border-line bg-graphite/60 px-6 py-20 text-center sm:py-24">
@@ -105,17 +117,17 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
     );
   }
   return (
-    <section className={`${s.card} mt-12 flex flex-wrap items-center justify-between gap-6 p-8`}>
-      <div className="max-w-xl">
-        <h2 className={s.h2}>{heading}</h2>
-        <p className={`mt-3 ${s.muted}`}>{body}</p>
+    <section className="relative mt-8 overflow-hidden rounded-[2.5rem] bg-pine px-6 py-20 text-center text-snow sm:py-24">
+      <svg aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full opacity-20">
+        <path d="M0,300 L0,190 L160,90 L280,170 L430,60 L560,160 L720,80 L880,180 L1020,70 L1180,170 L1320,110 L1440,160 L1440,300 Z" fill="#faf8f5" />
+      </svg>
+      <div className="relative">
+        <h2 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.2rem,4.8vw,3.8rem)] font-light leading-[1.05]">{heading}</h2>
+        <p className="mx-auto mt-5 max-w-xl text-lg font-light text-snow/80">{body}</p>
+        <Link href={href} className="mt-10 inline-flex min-h-16 items-center rounded-full bg-snow px-10 text-[0.8rem] uppercase tracking-[0.2em] text-pine transition-colors hover:bg-white">
+          {label}
+        </Link>
       </div>
-      <Link
-        href={href}
-        className="inline-flex min-h-12 items-center rounded-full bg-pine px-7 text-xs uppercase tracking-[0.2em] text-snow hover:bg-[#2a4d3d]"
-      >
-        {label}
-      </Link>
     </section>
   );
 }
