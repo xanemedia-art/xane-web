@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 /** Shared Xane Experiences building blocks: one section scaffold, one button set (Altitude style). */
 
@@ -32,5 +33,17 @@ export function ExpGhost({ href, children }: { href: string; children: React.Rea
     <Link href={href} className={`${base} min-h-14 border border-pine/20 px-8 text-pine hover:border-pine/40 hover:bg-pine/5`}>
       {children}
     </Link>
+  );
+}
+
+/** Rounded photograph used as the hero aside on Experiences pages. */
+export function ExpPhoto({ src, alt, caption, priority = false, ratio = "aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5]" }: { src: string; alt: string; caption?: string; priority?: boolean; ratio?: string }) {
+  return (
+    <figure>
+      <div className={`relative overflow-hidden rounded-[2rem] ${ratio}`}>
+        <Image src={src} alt={alt} fill priority={priority} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+      </div>
+      {caption && <figcaption className="mt-3 text-[0.68rem] uppercase tracking-[0.28em] text-copper-deep">{caption}</figcaption>}
+    </figure>
   );
 }

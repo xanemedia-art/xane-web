@@ -101,9 +101,9 @@ export function ExpFooter() {
   );
 }
 
-export function ExpLinkGrid({ items, base }: { items: { slug: string; title: string; summary: string }[]; base: string }) {
+export function ExpLinkGrid({ items, base, four = false }: { items: { slug: string; title: string; summary: string }[]; base: string; four?: boolean }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={`grid gap-5 sm:grid-cols-2 ${four ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
       {items.map((i) => (
         <li key={i.slug}>
           <Link href={`${base}/${i.slug}`} className="group flex h-full flex-col justify-between gap-6 rounded-3xl border border-pine/10 bg-white p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgb(31_58_46/0.45)]">

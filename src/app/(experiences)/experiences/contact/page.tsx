@@ -1,23 +1,51 @@
 import type { Metadata } from "next";
-import ExpShell, { ExpLinkGrid } from "@/components/experiences/ExpShell";
-import { Cards, CloseCta, Faqs, Section } from "@/components/copy/Blocks";
-import { expPages, expHome, expFaqs, expProcess } from "@/content/copy/experiences";
+import { Suspense } from "react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import ExpShell from "@/components/experiences/ExpShell";
+import PartnerForm from "@/components/experiences/PartnerForm";
+import { expPages } from "@/content/copy/experiences";
 import { site, waLink } from "@/lib/site";
-const c = expPages['contact'];
+
+const c = expPages.contact;
 export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescription, alternates: { canonical: "/contact" } };
 
+const ways = [
+  { icon: MessageCircle, label: "WhatsApp", value: site.phone, href: waLink("Hi Xane Experiences, I'd like to talk about my property."), lead: true },
+  { icon: Phone, label: "Call", value: site.phone, href: site.phoneHref },
+  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: MapPin, label: "Office", value: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postal}`, href: site.mapsUrl },
+];
+
 export default function Page() {
-  void expFaqs; void expProcess; void Cards; void Faqs; void ExpLinkGrid;
   return (
     <ExpShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub}>
-      <ul className="grid gap-3 text-lg">
-        <li><a href={waLink("Hi Xane Experiences, I'd like to talk about my property.")} className="text-copper-deep hover:text-pine">WhatsApp · {site.phone}</a></li>
-        <li><a href={site.phoneHref} className="text-copper-deep hover:text-pine">Call · {site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`} className="text-copper-deep hover:text-pine">Email · {site.email}</a></li>
-        <li><a href={site.mapsUrl} className="text-copper-deep hover:text-pine">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal} ↗</a></li>
-      </ul>
-      {c.sections?.map((s) => <Section key={s.heading} tone="exp" heading={s.heading} body={s.body} />)}
-      <CloseCta tone="exp" {...{ href: "/partner", label: "Request a free call", heading: expHome.close.heading, body: expHome.close.body }} />
+      <div className="grid gap-12 border-t border-pine/10 pt-16 lg:grid-cols-[0.85fr_1.15fr]">
+        <ul className="grid min-w-0 content-start gap-4">
+          {ways.map((w) => (
+            <li key={w.label}>
+              <a
+                href={w.href}
+                className={`group flex min-h-20 items-center gap-4 rounded-3xl border p-5 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgb(31_58_46/0.45)] sm:p-6 ${w.lead ? "border-pine bg-pine text-snow" : "border-pine/10 bg-white text-pine hover:border-pine/25"}`}
+              >
+                <span className={`flex size-12 shrink-0 items-center justify-center rounded-full ${w.lead ? "bg-snow/15" : "bg-pine/5"}`}>
+                  <w.icon aria-hidden="true" className={`size-5 ${w.lead ? "text-snow" : "text-copper-deep"}`} />
+                </span>
+                <span className="min-w-0">
+                  <span className={`block text-[0.68rem] uppercase tracking-[0.28em] ${w.lead ? "text-snow/70" : "text-copper-deep"}`}>{w.label}</span>
+                  <span className="mt-1 block font-serif text-lg [overflow-wrap:anywhere] sm:text-xl">{w.value}</span>
+                </span>
+                <span aria-hidden="true" className="ml-auto transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <section aria-labelledby="form-h" className="self-start rounded-[2rem] border border-pine/10 bg-white/70 p-6 shadow-[0_40px_80px_-50px_rgb(31_58_46/0.45)] backdrop-blur-xl sm:p-10">
+          <h2 id="form-h" className="mb-8 text-balance font-serif text-3xl font-light text-pine">{expPages.partner.h1}</h2>
+          <Suspense fallback={<div className="min-h-[36rem]" />}>
+            <PartnerForm />
+          </Suspense>
+        </section>
+      </div>
     </ExpShell>
   );
 }

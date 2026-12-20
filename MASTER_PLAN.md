@@ -245,6 +245,7 @@ Row Level Security: the public can **insert** leads only; only signed-in admins 
 ---
 
 ## Phase status (updated 20 Dec 2026)
-- Done: 0 Setup, 1 Foundations, 2 Copy, 3 Media templates, 4 Media remaining, 5 Experiences templates.
-- Phase 5 is pushed to GitHub but not yet deployed to Vercel.
-- Next: Phase 6 (Experiences remaining: who-we-work-with, process, about, contact, insights), then 7 Backend/admin.
+- Done: 0 Setup, 1 Foundations, 2 Copy, 3 Media templates, 4 Media remaining, 5 Experiences templates, 6 Experiences remaining (about, contact with PartnerForm, process, insights empty state, /for hub + 4 pages, privacy/terms via ExpLegal).
+- Phases 5 and 6 are pushed to GitHub but not yet deployed to Vercel. Awaiting owner approval of Phase 6.
+- Next: 7 Backend/admin.
+- Known: some Instagram client photos have captions baked in (kothi-glasshouse, kailasha-night-dining, kailasha-riverside-dinner) or are low-res (361x640); avoid them as large images. Dev logs an `instant-shell-url-data` warning on every [slug] route (params read outside Suspense).
