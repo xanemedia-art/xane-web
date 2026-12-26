@@ -4,8 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import ExpShell from "@/components/experiences/ExpShell";
-import Reveal from "@/components/Reveal";
-import { CloseCta } from "@/components/copy/Blocks";
+import Reveal from "@/components/experiences/ExpReveal";
+import { CloseCta } from "@/components/experiences/ExpBlocks";
 import { portfolio } from "@/content/sitemap";
 import { expHome, expPortfolioCopy } from "@/content/copy/experiences";
 

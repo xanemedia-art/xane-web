@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import ExpShell from "@/components/experiences/ExpShell";
 import { ExpHead, ExpPhoto } from "@/components/experiences/ExpKit";
-import Reveal from "@/components/Reveal";
-import { CloseCta } from "@/components/copy/Blocks";
+import Reveal from "@/components/experiences/ExpReveal";
+import { CloseCta } from "@/components/experiences/ExpBlocks";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { expFaqs, expHome, expPages, expProcess } from "@/content/copy/experiences";
 import { expPageImage } from "@/content/exp-visuals";

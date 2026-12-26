@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ExpShell from "@/components/experiences/ExpShell";
-import { CloseCta } from "@/components/copy/Blocks";
+import { CloseCta } from "@/components/experiences/ExpBlocks";
 import { expHome, expPages } from "@/content/copy/experiences";
 import { waLink } from "@/lib/site";
 
