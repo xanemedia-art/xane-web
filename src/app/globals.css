@@ -85,7 +85,6 @@
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-exp-sans: var(--font-manrope), system-ui, sans-serif;
   --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-logo: var(--font-unbounded), system-ui, sans-serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), monospace;
   --font-heading: var(--font-bricolage), system-ui, sans-serif;
@@ -275,15 +274,6 @@ body {
     background: radial-gradient(120% 90% at 80% 10%, #e4dfd8 0%, var(--p-panel-stone) 58%, #b7b0a5 100%);
   }
 
-  /* Logo-only red offset shadow (Xane Media brand mark) */
-  .signal-shadow {
-    text-shadow: 0.055em 0.055em 0 var(--p-crimson-500);
-  }
-
-  .logo-glitch:hover {
-    animation: glitch 0.3s steps(2) 2;
-  }
-
   /* Taste-compliant directional underline link */
   .ink-link {
     position: relative;
@@ -344,12 +334,6 @@ body {
     transform: translateY(1px) scale(0.985);
     transition-duration: var(--m-press);
   }
-}
-
-@keyframes glitch {
-  0% { text-shadow: 0.055em 0.055em 0 var(--p-crimson-500); }
-  50% { text-shadow: -0.04em 0.03em 0 var(--p-crimson-500), 0.08em -0.03em 0 rgb(255 46 46 / 0.45); }
-  100% { text-shadow: 0.055em 0.055em 0 var(--p-crimson-500); }
 }
 
 /* Single hero entrance on load */
@@ -413,7 +397,6 @@ body {
     animation: none;
     opacity: 0;
   }
-  .logo-glitch:hover,
   .slow-zoom,
   .rise {
     animation: none;

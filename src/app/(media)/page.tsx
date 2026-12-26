@@ -47,7 +47,7 @@ const jsonLd = {
       name: site.name,
       url: site.url,
       image: `${site.url}/images/og.jpg`,
-      logo: `${site.url}/images/og.jpg`,
+      logo: `${site.url}/images/brand/xane-media-logo-black.png`,
       description:
         "Website development, custom CRM development, database management, WhatsApp automation, local SEO, social media marketing, Meta ads, branding and brand shoots from Kullu for Himachal Pradesh, Uttarakhand, Punjab and Utah.",
       telephone: site.phone,

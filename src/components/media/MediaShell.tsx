@@ -75,7 +75,7 @@ export function MediaFooter() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
         <div className="flex flex-col justify-between gap-6">
           <div>
-            <Logo className="text-2xl" />
+            <Logo className="h-16" />
             <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-steel">
               Estd. {site.founded} · Kullu, HP
             </p>
@@ -131,13 +131,6 @@ export function MediaFooter() {
             <BrandIcon brand="instagram" size={14} /> Instagram <ArrowUpRight className="size-3.5 text-steel" aria-hidden="true" />
           </a>
         </nav>
-      </div>
-
-      {/* Subtle architectural ghost watermark */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-4 text-center">
-        <p className="translate-y-[18%] font-[family-name:var(--font-logo)] text-[clamp(3.2rem,14vw,12rem)] font-extrabold leading-none tracking-[-0.04em] text-white/[0.025]">
-          XΛNE MEDiΛ
-        </p>
       </div>
 
       <address className="relative border-t border-line bg-void/60 px-5 py-5 text-center font-mono text-[0.68rem] not-italic tracking-[0.06em] text-steel/80">

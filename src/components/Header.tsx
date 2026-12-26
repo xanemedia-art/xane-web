@@ -169,7 +169,7 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[min(92vw,26rem)] overflow-y-auto border-line bg-graphite p-6 text-paper">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <Logo className="mb-6" />
+              <Logo className="mb-6 h-11" />
               <Accordion className="w-full">
                 <AccordionItem value="services" className="border-line">
                   <AccordionTrigger className={`${navText} text-paper`}>Services</AccordionTrigger>

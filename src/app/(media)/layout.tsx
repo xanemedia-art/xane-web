@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, JetBrains_Mono, Unbounded } from "next/font/google";
+import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import Cursor from "@/components/Cursor";
 import { geoMetaTags, mediaHomeKeywords, robotsMeta } from "@/lib/seo";
 import "../globals.css";
@@ -8,11 +8,6 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
-});
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["600", "800"],
 });
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({
@@ -41,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Xane Media",
     title: "Xane Media | Websites, CRMs, WhatsApp Automation & Brand Shoots",
     description: "Built in Kullu for businesses across Himachal Pradesh, Uttarakhand, Punjab and Utah.",
-    images: [{ url: "/images/og.jpg", width: 1104, height: 580, alt: "Xane Media — Web development, CRMs and automation" }],
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Xane Media — Web development, CRMs and automation" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -64,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-site="media"
-      className={`${bricolage.variable} ${unbounded.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
+      className={`${bricolage.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="min-h-screen overflow-x-hidden bg-void font-sans text-paper">
         <Cursor />
