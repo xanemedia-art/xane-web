@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { MediaFooter } from "@/components/media/MediaShell";
-import { Container, PrimaryButton } from "@/components/media/Kit";
+import { Container, PrimaryButton, RedEnd } from "@/components/media/Kit";
 import { ServiceScreen } from "@/components/media/Screens";
 import { groupMeta } from "@/content/media-groups";
 import { grouped, mediaServiceGroups, mediaServices } from "@/content/sitemap";
@@ -64,9 +64,10 @@ export default function Page() {
           );
         })}
 
-        <section className="border-t border-line py-28 text-center">
-          <Container>
-            <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.05]">{mediaHome.close.heading}</h2>
+        <section className="relative overflow-hidden border-t border-line py-28 text-center">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
+          <Container className="relative">
+            <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.05]"><RedEnd>{mediaHome.close.heading}</RedEnd></h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-steel">{mediaHome.close.body}</p>
             <div className="mt-10 flex justify-center"><PrimaryButton href="/quote" large>{mediaHome.primary}</PrimaryButton></div>
           </Container>

@@ -1,11 +1,10 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Archivo } from "next/font/google";
 import Logo from "@/components/Logo";
 import { site } from "@/lib/site";
 
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["800"] });
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 /** Shown for any URL that matches no page on either site. */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" data-site="media" className={`${bricolage.variable} ${geist.variable} antialiased`}>
+    <html lang="en" data-site="media" className={`${archivo.variable} antialiased`}>
       <body className="flex min-h-screen items-center bg-void font-sans text-paper">
         <main className="mx-auto w-full max-w-3xl px-6 py-24">
           <Logo className="h-14" />

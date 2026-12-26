@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ToolBadge } from "@/components/BrandLogo";
-import { PrimaryButton } from "@/components/media/Kit";
+import { PrimaryButton, RedEnd } from "@/components/media/Kit";
 import type { Item, QA, ServiceCopy } from "@/content/copy/types";
 import type { Entry } from "@/content/sitemap";
 
@@ -119,10 +119,10 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
   if (tone === "media") {
     return (
       <section className="relative mt-8 overflow-hidden rounded-3xl border border-line-strong bg-graphite px-6 py-20 text-center sm:py-24">
-        <div aria-hidden="true" className="arch-grid pointer-events-none absolute inset-0 opacity-35" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.03em] text-paper">
-            {heading}
+            <RedEnd>{heading}</RedEnd>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base text-steel sm:text-lg">{body}</p>
           <div className="mt-10 flex justify-center">

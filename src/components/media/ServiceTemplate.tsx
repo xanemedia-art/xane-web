@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { MediaFooter } from "@/components/media/MediaShell";
-import { Container, GhostButton, PrimaryButton, SectionHead } from "@/components/media/Kit";
+import { Container, GhostButton, PrimaryButton, RedEnd, SectionHead } from "@/components/media/Kit";
 import { ServiceScreen } from "@/components/media/Screens";
 import { ToolBadge } from "@/components/BrandLogo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -193,10 +193,10 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
 
         {/* Close */}
         <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-36">
-          <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-signal/20 blur-[130px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
           <Container className="relative text-center">
             <h2 id="close-h" className="mx-auto max-w-3xl text-balance font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[1.04]">
-              {mediaHome.close.heading}
+              <RedEnd>{mediaHome.close.heading}</RedEnd>
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-steel">{mediaHome.close.body}</p>
             <div className="mt-10 flex justify-center">

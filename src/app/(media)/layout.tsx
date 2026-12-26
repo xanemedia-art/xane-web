@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import Cursor from "@/components/Cursor";
 import { geoMetaTags, mediaHomeKeywords, robotsMeta } from "@/lib/seo";
 import "../globals.css";
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+// One variable family: normal width for text, wide cut for headings (see globals.css).
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
@@ -59,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-site="media"
-      className={`${bricolage.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
+      className={`${archivo.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="min-h-screen overflow-x-hidden bg-void font-sans text-paper">
         <Cursor />

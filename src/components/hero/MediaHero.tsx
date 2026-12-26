@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Container, GhostButton, PrimaryButton } from "@/components/media/Kit";
+import { Container, GhostButton, PrimaryButton, RedEnd } from "@/components/media/Kit";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -97,6 +97,7 @@ export default function MediaHero({
             sizes="(min-width: 864px) 100vw, 864px"
             className="object-cover"
           />
+          <div className="absolute inset-0 bg-[radial-gradient(38%_46%_at_77%_44%,rgb(255_46_46/0.17),transparent_74%)] mix-blend-screen" />
           <svg viewBox="0 0 1672 941" className="absolute inset-0 size-full" fill="none">
             <defs>
               <radialGradient id="ridge-glow">
@@ -135,8 +136,8 @@ export default function MediaHero({
 
       <div className="hero-copy my-auto pb-60 pt-4 sm:pb-36 sm:pt-6">
         <Container>
-          <h1 className="rise max-w-[19ch] text-balance font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper">
-            {h1}
+          <h1 className="rise max-w-[19ch] text-balance font-display text-[clamp(2.3rem,5.3vw,5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-paper">
+            <RedEnd>{h1}</RedEnd>
           </h1>
           <p
             className="rise mt-6 max-w-xl text-pretty text-base leading-relaxed text-paper/80 sm:text-xl"

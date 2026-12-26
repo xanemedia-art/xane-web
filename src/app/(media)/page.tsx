@@ -6,7 +6,7 @@ import MediaHero from "@/components/hero/MediaHero";
 import ClientWork from "@/components/media/ClientWork";
 import FlowDiagram from "@/components/media/FlowDiagram";
 import ServicePeekList from "@/components/media/ServicePeekList";
-import { Container, PrimaryButton, SectionHead } from "@/components/media/Kit";
+import { Container, PrimaryButton, RedEnd, SectionHead } from "@/components/media/Kit";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { Faqs } from "@/components/copy/Blocks";
 import { grouped, mediaServiceGroups, mediaServices } from "@/content/sitemap";
@@ -210,16 +210,13 @@ export default function Home() {
 
         {/* Close */}
         <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-32">
-          <div
-            aria-hidden="true"
-            className="arch-grid pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]"
-          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
           <Container className="relative text-center">
             <h2
               id="close-h"
-              className="mx-auto max-w-4xl text-balance font-display text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper"
+              className="mx-auto max-w-4xl text-balance font-display text-[clamp(2.2rem,5.2vw,4.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper"
             >
-              {mediaHome.close.heading}
+              <RedEnd>{mediaHome.close.heading}</RedEnd>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base text-steel sm:text-lg">{mediaHome.close.body}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">

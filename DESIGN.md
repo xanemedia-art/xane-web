@@ -18,16 +18,17 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 
 - **Surface:** Obsidian dark (`--p-obs-950` `#060607`, `--p-obs-900` `#0d0e11`, `--p-obs-850` `#141517`, `--p-bone-50` `#f4f3ef`, `--p-slate-400` `#9da3ad`, `--p-crimson-500` `#ff2e2e`).
 - **Typography:**
-  - Display / Headings: **`Bricolage Grotesque`** (`400–800`, tight `-0.03em` to `-0.035em` tracking)
-  - Body / UI: **`Geist`**
+  - Display / Headings: **`Archivo`** in its wide cut (`font-stretch: 122%`, set on `.font-display`), echoing the wide, heavy logo
+  - Body / UI: **`Archivo`** at normal width
   - Logo: the supplied artwork (`public/images/brand/xane-media-mark.png`, via `Logo.tsx`). Never typed, redrawn, recoloured or animated.
   - Code / data / URLs only: **`JetBrains Mono`**
 - **Architecture Diagram (`FlowDiagram.tsx`):** Taste `bowtie-events` + `lanes-agent` HTML-over-SVG layout — crisp DOM nodes with official `simple-icons` marks on light tiles, hairline rounded cubic rails, gradient comet trails on a single `3.2s` staggered loop, interactive path highlight on hover/focus, and a `32px` Pause/Play disc. Mobile (`<768px`) renders a clean static vertical stack.
 - **Hero (`MediaHero.tsx`):** Night ridge with red network lights (`hero-mountains.jpg`). GSAP lights the ridge once on load and runs a light down it on scroll. AI-made atmosphere: never present it as a real place.
 - **Client work (`ClientWork.tsx`):** Real photographs straight after the hero. Kriday Villa, Fyra Group and Himalayan Kothi run large; clients with 360-640 px files stay small.
 - **Service screens (`Screens.tsx`, mapped in `src/content/media-groups.ts`):** One white screen per service on the black page, captioned "Sample screen". No speeds, results, ratings or client names inside a screen. Photographs appear on service pages only where they show that exact work.
+- **Red gradient (owner request, keep it small):** `.red-end` on the last word of the opening and closing headlines (`RedEnd` in `Kit.tsx`), a faint glow behind the peak, and a low glow under the closing call to action. Nowhere else.
 - **Buttons:** Black text on red (5.7:1). White on red is only 3.7:1, so it is not used for text.
-- **Labels:** Sentence case in Geist. No uppercase code-style labels, and numbers only on real steps.
+- **Labels:** Sentence case. No uppercase code-style labels, and numbers only on real steps.
 
 ---
 

@@ -8,6 +8,17 @@ export function Container({ children, className = "" }: { children: React.ReactN
   return <div className={`mx-auto w-full max-w-7xl px-5 sm:px-6 ${className}`}>{children}</div>;
 }
 
+/** A headline whose last word runs from white into the logo's red. */
+export function RedEnd({ children }: { children: string }) {
+  const cut = children.trimEnd().lastIndexOf(" ") + 1;
+  return (
+    <>
+      {children.slice(0, cut)}
+      <span className="red-end">{children.slice(cut)}</span>
+    </>
+  );
+}
+
 export function SectionHead({
   heading,
   body,
