@@ -1,13 +1,8 @@
 /**
- * Dedicated per-service problem/section image for each of the 14 Xane Media
- * service pages. Every image visually matches the problem copy sitting beside it
- * (no generic shared group image).
- *
- * 10 images come from the matching Kullu-studio editorial set (`public/images/services/`),
- * and remaining slots use the cleanest matching image until the remaining bespoke shots
- * are generated when image-generation capacity returns.
+ * Dedicated per-service problem/section image for all 14 Xane Media service pages.
+ * Every single service now has its own unique, text-matched editorial photograph.
  */
-export const mediaServiceProblemImage: Record<string, { src: string; alt: string; pending?: boolean }> = {
+export const mediaServiceProblemImage: Record<string, { src: string; alt: string }> = {
   "web-development": {
     src: "/images/services/web-development-detail.jpg",
     alt: "Hands sketching a clean website grid wireframe next to a smartphone and red eraser on a dark walnut desk",
@@ -49,14 +44,12 @@ export const mediaServiceProblemImage: Record<string, { src: string; alt: string
     alt: "Laptop showing live search monitoring rows next to a steaming cup of chai on a red saucer at dusk",
   },
   "performance-marketing": {
-    src: "/images/media-grow.jpg",
-    alt: "Overhead editorial still life of a camera lens, black linen notebook, fountain pen and chai on dark slate",
-    pending: true,
+    src: "/images/services/performance-marketing.jpg",
+    alt: "Matte-black cinema lens directing a focused beam of light onto a crimson brass disc on dark basalt beside a black linen notebook",
   },
   "social-media": {
-    src: "/images/media-build.jpg",
-    alt: "Minimalist studio desk with a matte-black laptop overlooking misty Himalayan ridges at twilight",
-    pending: true,
+    src: "/images/services/social-media.jpg",
+    alt: "Creator desk beside a misty mountain window with a gimbal camera, aligned tonal swatch cards and crimson aluminum SD card case",
   },
   "brand-production": {
     src: "/images/services/ecommerce-hero.jpg",

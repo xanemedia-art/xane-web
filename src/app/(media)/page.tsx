@@ -4,13 +4,12 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import MediaHero from "@/components/hero/MediaHero";
-import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
 import FlowDiagram from "@/components/media/FlowDiagram";
 import ServicePeekList from "@/components/media/ServicePeekList";
 import { Container, PrimaryButton, SectionHead } from "@/components/media/Kit";
 import { MediaFooter } from "@/components/media/MediaShell";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Faqs } from "@/components/copy/Blocks";
 import { grouped, mediaServiceGroups, mediaServices, portfolio } from "@/content/sitemap";
 import { mediaFaqs, mediaHome, mediaProcess } from "@/content/copy/media-pages";
 import { site } from "@/lib/site";
@@ -28,7 +27,7 @@ const proofFacts = [
   { value: "100+", label: "Clients served" },
   { value: "2020", label: "Founded in Kullu" },
   { value: "4.3 ★", label: "Google rating" },
-  { value: "HP · PB · UT", label: "Service regions" },
+  { value: "HP · UK · PB · UT", label: "Service regions" },
 ];
 
 const jsonLd = {
@@ -63,11 +62,7 @@ const jsonLd = {
         postalCode: site.address.postal,
         addressCountry: site.address.country,
       },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 31.9579,
-        longitude: 77.1095,
-      },
+      geo: { "@type": "GeoCoordinates", latitude: 31.9579, longitude: 77.1095 },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -100,7 +95,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="top">
-        {/* 1. Minimalist Architectural Hero with scroll parallax (no wavy 3D mesh) */}
+        {/* 1. Minimalist Architectural Hero */}
         <MediaHero
           h1={mediaHome.h1}
           sub={mediaHome.sub}
@@ -109,211 +104,164 @@ export default function Home() {
           proofFacts={proofFacts}
         />
 
-        {/* 2. Services: numbered editorial capability ledger */}
-        <section aria-labelledby="services-h" className="py-24 sm:py-32">
+        {/* 2. Services: clean capability ledger */}
+        <section aria-labelledby="services-h" className="py-24 sm:py-28">
           <Container>
-            <Reveal>
-              <SectionHead
-                id="services-h"
-                kicker="01 · Capabilities"
-                heading={mediaHome.services.heading}
-                body={mediaHome.services.body}
-              />
-            </Reveal>
-            <div className="mt-14">
+            <SectionHead
+              id="services-h"
+              heading={mediaHome.services.heading}
+              body={mediaHome.services.body}
+            />
+            <div className="mt-12">
               <ServicePeekList groups={groups} />
             </div>
           </Container>
         </section>
 
-        {/* 3. The difference: one connected blueprint system */}
-        <section aria-labelledby="diff-h" className="border-y border-line bg-graphite/60 py-24 sm:py-32">
-          <Container className="grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
-            <Reveal>
+        {/* 3. Architecture: regenerated Taste bowtie FlowDiagram */}
+        <section aria-labelledby="diff-h" className="border-y border-line bg-graphite/40 py-24 sm:py-28">
+          <Container className="grid items-center gap-10 xl:grid-cols-[0.68fr_1.32fr] xl:gap-14">
+            <div>
               <SectionHead
                 id="diff-h"
-                kicker="02 · Architecture"
                 heading={mediaHome.difference.heading}
                 body={mediaHome.difference.body}
               />
               <Link
                 href="/services/crm-development"
-                className="ink-link mt-8 min-h-11 font-mono text-xs uppercase tracking-[0.16em] text-signal"
+                className="ink-link mt-8 min-h-11 text-sm font-medium text-signal"
               >
-                See CRM development <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                See CRM development <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="dot-grid rounded-2xl border border-line-strong bg-void/80 p-5 sm:p-8 shadow-[0_32px_80px_-40px_rgb(0_0_0/0.95)]">
-                <FlowDiagram />
-              </div>
-            </Reveal>
+            </div>
+            <FlowDiagram />
           </Container>
         </section>
 
-        {/* 4. Clients: clean real photographs in architectural tilt frames */}
-        <section aria-labelledby="work-h" className="py-24 sm:py-32">
+        {/* 4. Clients: real property photographs */}
+        <section aria-labelledby="work-h" className="py-24 sm:py-28">
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <Reveal>
-                <SectionHead
-                  id="work-h"
-                  kicker="03 · Selected Work"
-                  heading={mediaHome.clients.heading}
-                  body={mediaHome.clients.body}
-                />
-              </Reveal>
-              <Link
-                href="/work"
-                className="ink-link min-h-11 font-mono text-xs uppercase tracking-[0.16em] text-signal"
-              >
-                See all clients <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <SectionHead
+                id="work-h"
+                heading={mediaHome.clients.heading}
+                body={mediaHome.clients.body}
+              />
+              <Link href="/work" className="ink-link min-h-11 text-sm font-medium text-signal">
+                See all clients <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
-            <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {portfolio.map((p, i) => (
+            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {portfolio.map((p) => (
                 <li key={p.slug}>
-                  <Reveal delay={(i % 3) * 0.05}>
-                    <Link href={`/work/${p.slug}`} className="block rounded-2xl">
-                      <TiltCard className="h-full">
-                        <div className="relative aspect-[4/3] overflow-hidden">
-                          <Image
-                            src={p.image}
-                            alt={p.title}
-                            fill
-                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                            className="object-cover transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.04]"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-graphite/80 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
-                          <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-void/65 px-2.5 py-1 font-mono text-[0.6rem] tabular-nums text-paper/85 backdrop-blur-md">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
+                  <Link href={`/work/${p.slug}`} className="block h-full rounded-2xl">
+                    <TiltCard className="h-full">
+                      <div className="relative aspect-[4/3] overflow-hidden">
+                        <Image
+                          src={p.image}
+                          alt={p.title}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="flex items-end justify-between gap-4 p-5 sm:p-6">
+                        <div>
+                          <p className="text-xs font-medium text-steel">{p.location}</p>
+                          <p className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">
+                            {p.title}
+                          </p>
                         </div>
-                        <div className="relative flex items-end justify-between gap-4 p-5 sm:p-6">
-                          <div>
-                            <p className="font-mono text-[0.64rem] uppercase tracking-[0.15em] text-steel">{p.location}</p>
-                            <p className="mt-1.5 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">
-                              {p.title}
-                            </p>
-                          </div>
-                          <ArrowUpRight
-                            aria-hidden="true"
-                            className="size-4 shrink-0 text-steel transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
-                          />
-                        </div>
-                      </TiltCard>
-                    </Link>
-                  </Reveal>
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="size-4 shrink-0 text-steel transition-[transform,color] duration-150 group-hover:translate-x-[3px] group-hover:text-signal"
+                        />
+                      </div>
+                    </TiltCard>
+                  </Link>
                 </li>
               ))}
             </ul>
           </Container>
         </section>
 
-        {/* 5. Process: numbered architectural rail */}
-        <section aria-labelledby="process-h" className="border-y border-line bg-graphite/60 py-24 sm:py-32">
+        {/* 5. Process: numbered strictly because sequence IS the content */}
+        <section aria-labelledby="process-h" className="border-y border-line bg-graphite/40 py-24 sm:py-28">
           <Container>
-            <Reveal>
-              <SectionHead
-                id="process-h"
-                kicker="04 · How We Work"
-                heading={mediaHome.process.heading}
-                body={mediaHome.process.body}
-              />
-            </Reveal>
-            <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
+            <SectionHead
+              id="process-h"
+              heading={mediaHome.process.heading}
+              body={mediaHome.process.body}
+            />
+            <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-8">
               <div
                 aria-hidden="true"
                 className="absolute left-0 right-0 top-[1.35rem] hidden h-px bg-gradient-to-r from-signal via-line-strong to-line md:block"
               />
               {mediaProcess.items.map((s, i) => (
                 <li key={s.title} className="relative">
-                  <Reveal delay={i * 0.06}>
-                    <span className="relative z-10 flex size-11 items-center justify-center rounded-full border border-signal/70 bg-void font-mono text-xs font-medium tabular-nums text-signal">
-                      0{i + 1}
-                    </span>
-                    <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-paper">{s.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-steel sm:text-[0.95rem]">{s.body}</p>
-                  </Reveal>
+                  <span className="relative z-10 flex size-11 items-center justify-center rounded-full border border-signal/70 bg-void text-xs font-semibold tabular-nums text-signal">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-paper">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-steel sm:text-[0.96rem]">{s.body}</p>
                 </li>
               ))}
             </ol>
           </Container>
         </section>
 
-        {/* 6. People: tasteful studio portrait placeholder */}
-        <section aria-labelledby="about-h" className="py-24 sm:py-32">
-          <Container className="grid items-center gap-12 md:grid-cols-[320px_1fr] lg:gap-20">
-            <Reveal>
-              <div className="relative aspect-[3/4] w-full max-w-[320px] overflow-hidden rounded-2xl border border-line-strong bg-graphite">
-                <Image
-                  src="/images/founder.jpg"
-                  alt="Studio placeholder waiting for founder portrait of Shalimar Sharma"
-                  fill
-                  sizes="320px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 via-void/40 to-transparent p-5">
-                  <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-steel">
-                    Portrait slot · Kullu Studio
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <SectionHead
-                id="about-h"
-                kicker="05 · Leadership"
-                heading={mediaHome.about.heading}
-                body={mediaHome.about.body}
+        {/* 6. Founder (clean frame, no apologetic caption under image) */}
+        <section aria-labelledby="about-h" className="py-24 sm:py-28">
+          <Container className="grid items-center gap-12 md:grid-cols-[300px_1fr] lg:gap-20">
+            <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-2xl border border-line-strong bg-graphite">
+              <Image
+                src="/images/founder.jpg"
+                alt="Minimalist dark studio placeholder for Shalimar Sharma, founder of Xane Media"
+                fill
+                sizes="300px"
+                className="object-cover"
               />
+            </div>
+            <div>
+              <SectionHead id="about-h" heading={mediaHome.about.heading} body={mediaHome.about.body} />
               <div className="mt-8 border-t border-line pt-6">
-                <p className="font-display text-lg font-semibold tracking-[-0.01em] text-paper">Shalimar Sharma</p>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-steel">Founder, Xane Media</p>
+                <p className="font-display text-lg font-semibold text-paper">Shalimar Sharma</p>
+                <p className="mt-0.5 text-sm text-steel">Founder, Xane Media</p>
               </div>
-              <Link
-                href="/about"
-                className="ink-link mt-6 min-h-11 font-mono text-xs uppercase tracking-[0.16em] text-signal"
-              >
-                Read about the studio <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <Link href="/about" className="ink-link mt-6 min-h-11 text-sm font-medium text-signal">
+                Read about the studio <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
-            </Reveal>
+            </div>
           </Container>
         </section>
 
-        {/* 7. FAQ */}
+        {/* 7. Always-open FAQ (Taste motion.md: readable without clicks) */}
         <section aria-labelledby="faq-h" className="border-t border-line py-24 sm:py-28">
-          <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <Container>
             <SectionHead
               id="faq-h"
-              kicker="06 · FAQ"
               heading="Questions owners ask us"
               body="Pricing, service area, tools and support."
             />
-            <Accordion className="w-full divide-y divide-line border-y border-line">
-              {mediaFaqs.map((f) => (
-                <AccordionItem key={f.q} value={f.q} className="border-none">
-                  <AccordionTrigger className="min-h-15 py-5 text-left text-base font-medium text-paper hover:no-underline sm:text-lg">
-                    {f.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-relaxed text-steel sm:text-base">
-                    {f.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <div className="mt-12">
+              <Faqs tone="media" items={mediaFaqs} />
+            </div>
           </Container>
         </section>
 
         {/* 8. Close */}
-        <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-36">
-          <div aria-hidden="true" className="arch-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[28rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/12 blur-[150px]" />
+        <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-32">
+          <div
+            aria-hidden="true"
+            className="arch-grid pointer-events-none absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]"
+          />
           <Container className="relative text-center">
-            <p className="eyebrow mb-5">Start a conversation</p>
             <h2
               id="close-h"
-              className="mx-auto max-w-4xl text-balance font-display text-[clamp(2.4rem,6vw,5.2rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper"
+              className="mx-auto max-w-4xl text-balance font-display text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper"
             >
               {mediaHome.close.heading}
             </h2>

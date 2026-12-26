@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
-import SmoothScroll from "@/components/SmoothScroll";
+import { Instrument_Serif, Manrope } from "next/font/google";
 import { expHomeKeywords, geoMetaTags, robotsMeta } from "@/lib/seo";
 import "../../globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400"],
   style: ["normal", "italic"],
 });
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -55,10 +54,9 @@ export default function ExperiencesLayout({ children }: LayoutProps<"/experience
     <html
       lang="en"
       data-site="experiences"
-      className={`${fraunces.variable} ${dmSans.variable} antialiased`}
+      className={`${instrumentSerif.variable} ${manrope.variable} antialiased`}
     >
-      <body className="min-h-screen overflow-x-hidden bg-snow font-[family-name:var(--font-dm-sans)] text-pine">
-        <SmoothScroll />
+      <body className="min-h-screen overflow-x-hidden bg-snow font-[family-name:var(--font-manrope)] text-pine">
         {children}
       </body>
     </html>

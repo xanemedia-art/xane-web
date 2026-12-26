@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
-import SmoothScroll from "@/components/SmoothScroll";
+import { Bricolage_Grotesque, Geist, JetBrains_Mono, Unbounded } from "next/font/google";
 import Cursor from "@/components/Cursor";
 import { geoMetaTags, mediaHomeKeywords, robotsMeta } from "@/lib/seo";
 import "../globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 const unbounded = Unbounded({
   variable: "--font-unbounded",
@@ -41,8 +40,7 @@ export const metadata: Metadata = {
     url: "https://xanemedia.consulting",
     siteName: "Xane Media",
     title: "Xane Media | Websites, CRMs, WhatsApp Automation & Brand Shoots",
-    description:
-      "Built in Kullu for businesses across Himachal Pradesh, Uttarakhand, Punjab and Utah.",
+    description: "Built in Kullu for businesses across Himachal Pradesh, Uttarakhand, Punjab and Utah.",
     images: [{ url: "/images/og.jpg", width: 1104, height: 580, alt: "Xane Media — Web development, CRMs and automation" }],
   },
   twitter: {
@@ -66,10 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-site="media"
-      className={`${spaceGrotesk.variable} ${unbounded.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
+      className={`${bricolage.variable} ${unbounded.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="min-h-screen overflow-x-hidden bg-void font-sans text-paper">
-        <SmoothScroll />
         <Cursor />
         {children}
       </body>

@@ -7,7 +7,7 @@ import type { Entry } from "@/content/sitemap";
 
 /**
  * Shared editorial layout blocks for inner pages of both brands.
- * Keeps copy structure untouched while upgrading rhythm, typography & contrast.
+ * Uses strict semantic tokens (no raw hexes) and zero banned eyebrow labels.
  */
 type Tone = "media" | "exp";
 
@@ -16,15 +16,13 @@ const t = (tone: Tone) =>
     ? {
         h2: "text-balance font-display text-[clamp(1.85rem,3.6vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-paper",
         muted: "text-steel",
-        card: "rounded-2xl border border-line bg-graphite p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-panel",
-        label: "font-mono text-[0.65rem] uppercase tracking-[0.18em] text-signal",
-        link: "text-signal hover:text-[#ff6b6b]",
+        card: "t-lift rounded-2xl border border-line bg-graphite p-6 hover:border-line-strong hover:bg-panel",
+        link: "text-signal hover:text-signal-soft",
       }
     : {
-        h2: "text-balance font-serif text-[clamp(2rem,4.1vw,3.3rem)] font-light leading-[1.06] tracking-[-0.02em] text-pine",
+        h2: "text-balance font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.02em] text-pine",
         muted: "text-ink-soft font-light",
-        card: "rounded-xl border border-pine/10 bg-linen p-6 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-0.5 hover:border-copper/40 hover:shadow-[0_20px_48px_-28px_rgb(23_43_34/0.35)]",
-        label: "text-[0.65rem] font-medium uppercase tracking-[0.24em] text-copper-deep",
+        card: "t-lift rounded-xl border border-pine/10 bg-linen p-6 hover:border-copper/40 hover:shadow-[0_18px_36px_-24px_rgb(23_43_34/0.35)]",
         link: "text-copper-deep hover:text-pine",
       };
 
@@ -46,12 +44,12 @@ export function Cards({ tone, items, numbered = false }: { tone: Tone; items: It
         {items.map((i, n) => (
           <li key={i.title} className="border-t border-pine/15 pt-6">
             {numbered && (
-              <span className="mb-4 block font-serif text-4xl font-light italic text-copper">
+              <span className="mb-3 block font-serif text-4xl italic tabular-nums text-copper">
                 {String(n + 1).padStart(2, "0")}
               </span>
             )}
-            <h3 className="font-serif text-2xl font-normal tracking-[-0.01em] text-pine">{i.title}</h3>
-            <p className="mt-2.5 text-[0.95rem] font-light leading-relaxed text-ink-soft">{i.body}</p>
+            <h3 className="font-serif text-[1.65rem] font-normal leading-tight text-pine">{i.title}</h3>
+            <p className="mt-2.5 text-[0.96rem] font-light leading-relaxed text-ink-soft">{i.body}</p>
           </li>
         ))}
       </ol>
@@ -62,39 +60,32 @@ export function Cards({ tone, items, numbered = false }: { tone: Tone; items: It
       {items.map((i, n) => (
         <li key={i.title} className="border-t border-line pt-6">
           {numbered && (
-            <span className="mb-5 flex size-10 items-center justify-center rounded-full border border-signal/70 bg-void font-mono text-xs font-medium tabular-nums text-signal">
+            <span className="mb-5 flex size-10 items-center justify-center rounded-full border border-signal/70 bg-void text-xs font-semibold tabular-nums text-signal">
               0{n + 1}
             </span>
           )}
           <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-paper sm:text-xl">{i.title}</h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-steel sm:text-[0.95rem]">{i.body}</p>
+          <p className="mt-2.5 text-sm leading-relaxed text-steel sm:text-[0.96rem]">{i.body}</p>
         </li>
       ))}
     </ol>
   );
 }
 
+/** Always-open scannable Q&A list (Taste motion.md: no hidden accordion answers). */
 export function Faqs({ tone, items }: { tone: Tone; items: QA[] }) {
   const s = t(tone);
   return (
-    <div className={`divide-y ${tone === "media" ? "divide-line border-line" : "divide-pine/10 border-pine/10"} border-y`}>
+    <dl className={`divide-y ${tone === "media" ? "divide-line border-line" : "divide-pine/10 border-pine/10"} border-y`}>
       {items.map((f) => (
-        <details key={f.q} className="group py-5">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 text-base font-medium sm:text-lg">
+        <div key={f.q} className="grid gap-3 py-6 sm:grid-cols-[0.95fr_1.05fr] sm:gap-10">
+          <dt className={`text-base font-medium sm:text-lg ${tone === "exp" ? "font-serif text-[1.35rem] font-normal text-pine" : "text-paper"}`}>
             {f.q}
-            <span
-              aria-hidden="true"
-              className={`text-2xl font-light transition-transform duration-300 group-open:rotate-45 ${
-                tone === "media" ? "text-signal" : "text-copper-deep"
-              }`}
-            >
-              +
-            </span>
-          </summary>
-          <p className={`mt-3 max-w-2xl text-sm leading-relaxed sm:text-base ${s.muted}`}>{f.a}</p>
-        </details>
+          </dt>
+          <dd className={`max-w-[62ch] text-sm leading-relaxed sm:text-[0.98rem] ${s.muted}`}>{f.a}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
@@ -106,14 +97,14 @@ export function Related({ tone, items, base }: { tone: Tone; items: Entry[]; bas
         <li key={e.slug}>
           <Link href={`${base}/${e.slug}`} className={`${s.card} group flex h-full flex-col justify-between gap-4`}>
             <div>
-              <span className={`block ${tone === "exp" ? "font-serif text-xl text-pine" : "font-display text-lg font-semibold text-paper"}`}>
+              <span className={`block ${tone === "exp" ? "font-serif text-2xl text-pine" : "font-display text-lg font-semibold text-paper"}`}>
                 {e.title}
               </span>
               <span className={`mt-1.5 block text-sm ${s.muted}`}>{e.summary}</span>
             </div>
             <ArrowUpRight
               aria-hidden="true"
-              className={`size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+              className={`size-4 transition-transform duration-150 group-hover:translate-x-[3px] ${
                 tone === "exp" ? "text-copper-deep" : "text-signal"
               }`}
             />
@@ -128,10 +119,8 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
   if (tone === "media") {
     return (
       <section className="relative mt-8 overflow-hidden rounded-3xl border border-line-strong bg-graphite px-6 py-20 text-center sm:py-24">
-        <div aria-hidden="true" className="arch-grid pointer-events-none absolute inset-0 opacity-40" />
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[22rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/15 blur-[130px]" />
+        <div aria-hidden="true" className="arch-grid pointer-events-none absolute inset-0 opacity-35" />
         <div className="relative">
-          <p className="eyebrow mb-4">Next step</p>
           <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.03em] text-paper">
             {heading}
           </h2>
@@ -145,26 +134,23 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
   }
   return (
     <section className="relative mt-8 overflow-hidden rounded-2xl bg-night px-6 py-20 text-center text-snow sm:py-28">
-      {/* Subtle topographic horizon contour lines */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-48 w-full opacity-[0.14]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 w-full opacity-[0.14]"
       >
-        <path d="M0,260 C240,210 380,140 580,165 C790,190 960,90 1200,130 C1310,148 1380,120 1440,105" fill="none" stroke="#d8d1c6" strokeWidth="1" />
-        <path d="M0,285 C260,245 410,185 620,205 C830,225 990,135 1230,170 C1330,184 1390,160 1440,150" fill="none" stroke="#b97536" strokeWidth="1" />
-        <path d="M0,308 C290,275 450,235 670,248 C890,260 1060,185 1280,215 C1360,225 1405,212 1440,205" fill="none" stroke="#d8d1c6" strokeWidth="0.75" />
+        <path d="M0,260 C240,210 380,140 580,165 C790,190 960,90 1200,130 C1310,148 1380,120 1440,105" fill="none" stroke="currentColor" strokeWidth="1" />
+        <path d="M0,285 C260,245 410,185 620,205 C830,225 990,135 1230,170 C1330,184 1390,160 1440,150" fill="none" stroke="var(--p-copper-500)" strokeWidth="1" />
       </svg>
       <div className="relative">
-        <p className="mb-4 text-[0.66rem] font-medium uppercase tracking-[0.26em] text-[#e09a56]">Begin a conversation</p>
-        <h2 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.2rem,5vw,4rem)] font-light leading-[1.04] tracking-[-0.02em]">
+        <h2 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.5rem,5.4vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em]">
           {heading}
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base font-light text-snow/75 sm:text-lg">{body}</p>
+        <p className="mx-auto mt-5 max-w-xl text-base font-light text-snow/78 sm:text-lg">{body}</p>
         <Link
           href={href}
-          className="mt-10 inline-flex min-h-14 items-center gap-2 rounded-full bg-snow px-9 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-pine transition-colors hover:bg-white"
+          className="t-btn mt-10 inline-flex min-h-14 items-center gap-2 rounded-full bg-snow px-9 text-[0.74rem] font-medium uppercase tracking-[0.2em] text-pine hover:bg-white"
         >
           {label}
           <ArrowUpRight className="size-4" aria-hidden="true" />

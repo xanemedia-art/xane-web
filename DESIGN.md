@@ -1,0 +1,48 @@
+# Design System — Xane Web
+
+Two sibling public brands, one Next.js 16 + Tailwind v4 codebase, routed by hostname in `src/proxy.ts`. Each site enforces **one fixed theme** (no light/dark toggle). Product truth and verified claims live in [`PRODUCT.md`](./PRODUCT.md).
+
+---
+
+## 1. Three-Layer Token Architecture (`src/app/globals.css`)
+
+1. **Primitive (`--p-*`):** raw palette values, lit-panel hues (`sand`, `sky`, `sage`, `stone`), and Taste motion durations/curves (`--m-in: 150ms`, `--m-out: 120ms`, `--m-press: 90ms`, `--m-cycle: 3.2s`).
+2. **Semantic (`@theme inline`):** brand-meaning aliases (`--color-void`, `--color-paper`, `--color-signal`, `--color-signal-hover`, `--color-signal-soft`, `--color-wa`, `--color-snow`, `--color-pine`, `--color-pine-soft`, `--color-copper`, `--color-copper-deep`, `--color-night`, `--color-ink-soft`).
+3. **Component / Surface (`[data-site="media"]` / `[data-site="experiences"]`):** shadcn semantic tokens, themed `caret-color`, `scrollbar-color`, `::selection`, and instant 2px `:focus-visible` rings.
+
+Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-icons` official brand SVG definitions in `src/components/BrandLogo.tsx`).
+
+---
+
+## 2. Xane Media (`xanemedia.consulting`) — Architectural Signal
+
+- **Surface:** Obsidian dark (`--p-obs-950` `#060607`, `--p-obs-900` `#0d0e11`, `--p-obs-850` `#141517`, `--p-bone-50` `#f4f3ef`, `--p-slate-400` `#9da3ad`, `--p-crimson-500` `#ff2e2e`).
+- **Typography:**
+  - Display / Headings: **`Bricolage Grotesque`** (`400–800`, tight `-0.03em` to `-0.035em` tracking)
+  - Body / UI: **`Geist`**
+  - Logo Mark only: **`Unbounded`** (`XΛNE MEDiΛ` with red offset shadow `.signal-shadow`)
+  - Code / data / URLs only: **`JetBrains Mono`**
+- **UI Fragments (`Mocks.tsx`):** Dark UI panels sit inside **lit backdrop fields** (`.lit-panel-sand | sky | sage | stone`) for clear 3:1 separation (never 4-layer dark-on-dark).
+- **Architecture Diagram (`FlowDiagram.tsx`):** Taste `bowtie-events` + `lanes-agent` HTML-over-SVG layout — crisp DOM nodes with official `simple-icons` marks on light tiles, hairline rounded cubic rails, gradient comet trails on a single `3.2s` staggered loop, interactive path highlight on hover/focus, and a `32px` Pause/Play disc. Mobile (`<768px`) renders a clean static vertical stack.
+- **Photography (`src/content/media-service-images.ts`):** All 14 service pages own a unique, text-matched editorial photograph (dark timber desk, misty pine window, single crimson accent) — zero shared generic placeholders.
+
+---
+
+## 3. Xane Experiences (`experiences.xanemedia.consulting`) — Alpine Sanctuary
+
+- **Surface:** Warm limestone light (`--p-linen-50` `#f6f3ee`, `--p-linen-0` `#fdfcfa`, `--p-pine-900` `#172b22`, `--p-pine-950` `#0e1a15` footer, `--p-copper-700` `#7a4416` WCAG AA+ accents).
+- **Typography:**
+  - Display / Headings: **`Instrument Serif`** (`400` normal + italic)
+  - Body / UI: **`Manrope`** (`300–700`)
+- **Hero (`MountainHero.tsx`):** Full-bleed golden-sunrise Kathkuni lodge photograph (`exp-hero.jpg`) with gentle pointer drift and frosted property-type enquiry dock.
+- **Photography (`src/content/exp-visuals.ts`):** Clean high-res real client photos (`kriday-*`, `fyra-*`, `kothi-kathkuni.jpg`) lead the portfolio; bespoke editorial photographs cover all 8 service pages uniquely (no duplicate or captioned IG shots on heroes/service pages).
+
+---
+
+## 4. Shared Craft Rules (Taste + Impeccable + Brand Icons)
+
+- **Zero eyebrow/kicker labels above headings** (`craft-floor.md` ban).
+- **Zero scroll-hidden opacity traps:** `Reveal.tsx` renders visible at rest; `Lenis` smooth scroll is retired for crisp native scrolling.
+- **Motion discipline:** Single hero entrance on load, crisp hover/press micro-interactions (`--m-in`/`--m-out`/`--m-press`), `2px` card lift, `1.03` photo zoom, directional underlines, `FlowDiagram` comet loop with pause disc, full `prefers-reduced-motion` support.
+- **Always-open FAQ lists:** Scannable `<dl>` Q&A layout on both homepages and inner templates (`Faqs`).
+- **Official brand icons:** All third-party tools/platforms render authentic `simple-icons` SVGs via `src/components/BrandLogo.tsx` (zero fake approximations or emojis).
