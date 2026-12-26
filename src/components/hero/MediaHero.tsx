@@ -1,16 +1,32 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { Container, GhostButton, PrimaryButton } from "@/components/media/Kit";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type ProofFact = { value: string; label: string };
 
+/** Pixel positions inside hero-mountains.jpg (1672 x 941), left to right. */
+const LIGHTS = [
+  [239, 653],
+  [432, 567],
+  [777, 508],
+  [1177, 504],
+  [1298, 363],
+  [1475, 422],
+] as const;
+const RIDGE =
+  "M239 653 L432 567 L777 508 L873 494 L947 460 L1050 488 L1120 449 L1174 411 L1298 363 L1349 390 L1475 422 L1618 470";
+
 /**
- * Minimalist architectural hero for Xane Media:
- * Pure brutalist monolith photograph with gentle scroll parallax, clean single
- * load entrance, zero banned eyebrow pill above the H1, and verified proof rail.
+ * Night ridge opening. The copy is plain server HTML, so it never waits for GSAP.
+ * On load the red lights come on once along the ridge; while scrolling, the ridge
+ * drifts and a light runs down it. Reduced motion shows the finished, still picture.
  */
 export default function MediaHero({
   h1,
@@ -25,102 +41,124 @@ export default function MediaHero({
   secondary: string;
   proofFacts: ProofFact[];
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const root = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const intro = gsap.timeline({ delay: 0.25 });
+        intro
+          .fromTo(
+            ".ridge-trail",
+            { strokeDashoffset: 1, opacity: 0.9 },
+            { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut" },
+          )
+          .to(".ridge-trail", { opacity: 0.28, duration: 0.8, ease: "power2.out" });
+        LIGHTS.forEach((_, i) => {
+          intro.fromTo(
+            `.ridge-light-${i}`,
+            { attr: { r: 48 }, opacity: 1 },
+            { attr: { r: 20 }, opacity: 0.6, duration: 1.1, ease: "expo.out", immediateRender: false },
+            0.25 + i * 0.22,
+          );
+        });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "14%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.09]);
-  const bgOpacity = useTransform(scrollYProgress, [0, 1], reduce ? [0.78, 0.78] : [0.84, 0.24]);
-  const copyY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -44]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 0.1]);
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.4 },
+          })
+          .to(".ridge-scene", { yPercent: 9, scale: 1.05, duration: 1 }, 0)
+          .to(".hero-copy", { y: -48, duration: 1 }, 0)
+          .to(".ridge-runner", { opacity: 1, duration: 0.05 }, 0.02)
+          .fromTo(".ridge-runner", { strokeDashoffset: -0.92 }, { strokeDashoffset: 0, duration: 0.7 }, 0.02);
+      });
+    },
+    { scope: root },
+  );
 
   return (
     <section
-      ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-void pt-32 sm:pt-36"
+      ref={root}
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-void pt-28 sm:pt-32"
     >
-      {/* Pure architectural backdrop with scroll parallax */}
-      <motion.div
+      <div
         aria-hidden="true"
-        style={{ y: bgY, scale: bgScale, opacity: bgOpacity }}
-        className="pointer-events-none absolute inset-0 will-change-transform"
+        className="pointer-events-none absolute -right-28 bottom-10 -z-10 aspect-[1672/941] w-full min-w-[54rem] sm:-bottom-6 sm:right-0"
       >
-        <Image
-          src="/images/hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[72%_center]"
-        />
-      </motion.div>
+        <div className="ridge-scene absolute inset-0 origin-bottom [mask-image:linear-gradient(to_bottom,transparent,black_24%)]">
+          <Image
+            src="/images/hero-mountains.jpg"
+            alt=""
+            fill
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 864px) 100vw, 864px"
+            className="object-cover"
+          />
+          <svg viewBox="0 0 1672 941" className="absolute inset-0 size-full" fill="none">
+            <defs>
+              <radialGradient id="ridge-glow">
+                <stop offset="0" stopColor="var(--p-crimson-300)" />
+                <stop offset="0.22" stopColor="var(--p-crimson-500)" stopOpacity="0.85" />
+                <stop offset="1" stopColor="var(--p-crimson-500)" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              className="ridge-trail"
+              d={RIDGE}
+              pathLength={1}
+              strokeDasharray="1 1"
+              stroke="var(--p-crimson-500)"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+              opacity="0.28"
+            />
+            <path
+              className="ridge-runner"
+              d={RIDGE}
+              pathLength={1}
+              strokeDasharray="0.08 1"
+              stroke="var(--p-crimson-300)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0"
+            />
+            {LIGHTS.map(([x, y], i) => (
+              <circle key={x} className={`ridge-light-${i}`} cx={x} cy={y} r="20" fill="url(#ridge-glow)" opacity="0.6" />
+            ))}
+          </svg>
+        </div>
+      </div>
 
-      {/* Left-to-right obsidian scrim for razor-sharp headline contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-void via-void/72 to-void/12"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-52 bg-gradient-to-b from-transparent via-void/65 to-void"
-      />
-      <div
-        aria-hidden="true"
-        className="arch-grid pointer-events-none absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_60%_40%,black_10%,transparent_75%)]"
-      />
-
-      {/* Foreground hero copy */}
-      <motion.div
-        style={{ y: copyY, opacity: copyOpacity }}
-        className="relative z-10 my-auto pb-16 pt-8 will-change-transform"
-      >
-        <Container className="flex flex-col justify-between gap-12 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <h1 className="rise text-balance font-display text-[clamp(2.85rem,6.6vw,5.9rem)] font-bold leading-[0.97] tracking-[-0.035em] text-paper">
-              {h1}
-            </h1>
-
-            <p
-              className="rise mt-7 max-w-xl text-pretty text-base leading-relaxed text-steel sm:text-xl"
-              style={{ animationDelay: "0.08s" }}
-            >
-              {sub}
-            </p>
-
-            <div className="rise mt-10 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.16s" }}>
-              <PrimaryButton href="/quote">{primary}</PrimaryButton>
-              <GhostButton href="/services">{secondary}</GhostButton>
-            </div>
-          </div>
-
-          {/* Minimalist scroll indicator */}
-          <div
-            aria-hidden="true"
-            className="rise hidden flex-col items-center gap-3 pb-2 text-[0.65rem] font-medium uppercase tracking-[0.22em] text-steel lg:flex"
-            style={{ animationDelay: "0.24s" }}
+      <div className="hero-copy my-auto pb-60 pt-4 sm:pb-36 sm:pt-6">
+        <Container>
+          <h1 className="rise max-w-[15ch] text-balance font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper">
+            {h1}
+          </h1>
+          <p
+            className="rise mt-6 max-w-xl text-pretty text-base leading-relaxed text-paper/80 sm:text-xl"
+            style={{ animationDelay: "0.08s" }}
           >
-            <span className="[writing-mode:vertical-rl]">Scroll</span>
-            <span className="h-14 w-px bg-gradient-to-b from-signal via-line-strong to-transparent" />
+            {sub}
+          </p>
+          <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.16s" }}>
+            <PrimaryButton href="/quote">{primary}</PrimaryButton>
+            <GhostButton href="/services">{secondary}</GhostButton>
           </div>
         </Container>
-      </motion.div>
+      </div>
 
-      {/* Verified proof strip anchored to bottom of screen 1 */}
-      <div className="relative z-10 border-t border-line bg-void/78 backdrop-blur-xl">
-        <Container className="grid grid-cols-2 divide-x divide-line sm:grid-cols-4">
+      <div className="border-t border-line bg-void/80 backdrop-blur-xl">
+        <Container className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
           {proofFacts.map((item) => (
-            <div key={item.label} className="px-3 py-5 first:pl-0 sm:px-6">
+            <div key={item.label} className="py-4 sm:py-5">
               <p className="font-display text-xl font-semibold tabular-nums tracking-[-0.02em] text-paper sm:text-2xl">
                 {item.value}
               </p>
-              <p className="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-steel">
-                {item.label}
-              </p>
+              <p className="mt-0.5 text-sm text-steel">{item.label}</p>
             </div>
           ))}
         </Container>
