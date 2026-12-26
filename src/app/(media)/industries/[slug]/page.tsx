@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import MediaShell from "@/components/media/MediaShell";
-import { Mock } from "@/components/media/Mocks";
+import { PageVisual } from "@/components/media/Screens";
 import { Cards, CloseCta, Related, Section } from "@/components/copy/Blocks";
 import { find, mediaIndustries, mediaServices } from "@/content/sitemap";
 import { mediaHome, mediaIndustryCopy } from "@/content/copy/media-pages";
@@ -24,7 +24,7 @@ export default async function Page({ params }: PageProps<"/industries/[slug]">) 
   if (!c || !v) notFound();
   const others = mediaIndustries.filter((i) => i.slug !== slug);
   return (
-    <MediaShell eyebrow="Industries" crumbHref="/industries" title={c.h1} intro={c.sub} aside={<Mock kind={v.mock} image={v.image} alt={v.alt} />}>
+    <MediaShell eyebrow="Industries" crumbHref="/industries" title={c.h1} intro={c.sub} aside={<PageVisual visual={v} />}>
       <Section tone="media" heading="What these businesses need">
         <Cards tone="media" items={c.needs} />
       </Section>

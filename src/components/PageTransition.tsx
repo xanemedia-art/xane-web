@@ -1,19 +1,10 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 /**
- * Soft entrance on every route change (used from each site's template.tsx,
- * which re-mounts per navigation). Opacity only, so nothing shifts layout
- * and the first paint is never hidden for long.
+ * Soft entrance on every route change (used from each site's template.tsx, which
+ * re-mounts per navigation). Pure CSS: the page never waits for JavaScript, and
+ * with reduced motion it is simply there. See `.page-in` in globals.css.
  */
 export default function PageTransition({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <>{children}</>;
-  return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
-      {children}
-    </motion.div>
-  );
+  return <div className="page-in">{children}</div>;
 }

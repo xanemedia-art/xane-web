@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { Container, PrimaryButton } from "@/components/media/Kit";
+import { ServiceScreen } from "@/components/media/Screens";
 import { groupMeta } from "@/content/media-groups";
 import { grouped, mediaServiceGroups, mediaServices } from "@/content/sitemap";
 import { mediaHome, mediaPages } from "@/content/copy/media-pages";
@@ -36,12 +36,12 @@ export default function Page() {
           const m = groupMeta[g.label];
           return (
             <section key={g.label} id={g.label.toLowerCase()} aria-labelledby={`${g.label}-h`} className={`scroll-mt-24 border-t border-line py-20 sm:py-28 ${gi % 2 ? "bg-graphite/50" : ""}`}>
-              <Container className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+              <Container className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
                 <Reveal>
                   <h2 id={`${g.label}-h`} className="font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold">{g.label}</h2>
                   <p className="mt-4 max-w-sm text-lg leading-relaxed text-steel">{m.line}</p>
-                  <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-3xl border border-line">
-                    <Image src={m.image} alt={m.alt} fill sizes="(min-width: 1024px) 35vw, 100vw" className="object-cover" />
+                  <div className="mt-8">
+                    <ServiceScreen kind={m.screen} />
                   </div>
                 </Reveal>
                 <ul className="divide-y divide-line self-start border-y border-line">

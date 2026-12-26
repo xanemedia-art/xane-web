@@ -345,6 +345,13 @@ body {
   animation: rise 0.72s var(--m-ease-enter) both;
 }
 
+@keyframes page-in {
+  from { opacity: 0; }
+}
+.page-in {
+  animation: page-in 0.45s var(--m-ease-enter);
+}
+
 @keyframes slow-zoom {
   from { transform: scale(1.045); }
   to { transform: scale(1); }
@@ -397,6 +404,7 @@ body {
     animation: none;
     opacity: 0;
   }
+  .page-in,
   .slow-zoom,
   .rise {
     animation: none;

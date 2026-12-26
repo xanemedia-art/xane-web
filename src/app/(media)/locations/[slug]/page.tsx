@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MapPin } from "lucide-react";
 import MediaShell from "@/components/media/MediaShell";
-import { Mock } from "@/components/media/Mocks";
+import { PageVisual } from "@/components/media/Screens";
 import { CloseCta, Related, Section } from "@/components/copy/Blocks";
 import { find, mediaLocations, mediaServices } from "@/content/sitemap";
 import { mediaHome, mediaLocationCopy } from "@/content/copy/media-pages";
@@ -79,7 +79,7 @@ export default async function Page({ params }: PageProps<"/locations/[slug]">) {
     ],
   };
   return (
-    <MediaShell eyebrow="Locations" crumbHref="/locations" title={c.h1} intro={c.sub} aside={<Mock kind={v.mock} image={v.image} alt={v.alt} />}>
+    <MediaShell eyebrow="Locations" crumbHref="/locations" title={c.h1} intro={c.sub} aside={<PageVisual visual={v} />}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Section tone="media" heading="Working in this area" body={c.body}>
         <a href={site.mapsUrl} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 text-sm hover:border-paper/40">

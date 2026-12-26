@@ -4,10 +4,10 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { Container, GhostButton, PrimaryButton, SectionHead } from "@/components/media/Kit";
-import { AutomationMock, BrowserMock, CrmMock, EcommerceMock, Mock, SearchMock } from "@/components/media/Mocks";
+import { ServiceScreen } from "@/components/media/Screens";
 import { ToolBadge } from "@/components/BrandLogo";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { groupMeta } from "@/content/media-groups";
+import { serviceScreen } from "@/content/media-groups";
 import { mediaServiceProblemImage } from "@/content/media-service-images";
 import type { ServiceCopy } from "@/content/copy/types";
 import type { Entry } from "@/content/sitemap";
@@ -17,22 +17,11 @@ import { areaServedSchema } from "@/lib/seo";
 
 /**
  * One layout for all 14 Xane Media services. Screens:
- * hero (copy + live UI preview), problem (copy + photo), includes (open list),
+ * hero (copy + live UI preview), problem (copy, plus a photo where one fits), includes (open list),
  * steps (numbered, order matters), tools + questions (calm), related, close.
  */
 export default function ServiceTemplate({ slug, group, c, related }: { slug: string; group: string; c: ServiceCopy; related: Entry[] }) {
-  const g = groupMeta[group];
-  const problemImg = mediaServiceProblemImage[slug] ?? { src: g.image, alt: g.alt };
-  const renderHeroVisual = () => {
-    if (slug === "business-automation") return <AutomationMock />;
-    if (slug === "ecommerce-websites") return <EcommerceMock />;
-    if (slug === "web-development" || slug === "landing-pages" || slug === "website-maintenance-hosting") {
-      return <BrowserMock image={problemImg.src} />;
-    }
-    if (slug === "crm-development" || slug === "database-management" || slug === "custom-apps") return <CrmMock />;
-    if (slug === "seo-google-business-profile" || slug === "performance-marketing") return <SearchMock />;
-    return <Mock kind="photo" image={problemImg.src} alt={problemImg.alt} />;
-  };
+  const photo = mediaServiceProblemImage[slug];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -85,22 +74,31 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
               </div>
             </div>
             <div className="rise" style={{ animationDelay: "0.2s" }}>
-              {renderHeroVisual()}
+              <ServiceScreen kind={serviceScreen[slug]} />
             </div>
           </Container>
         </section>
 
         {/* Problem */}
         <section className="border-y border-line bg-graphite/50 py-24 sm:py-32">
-          <Container className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+          <Container className={photo ? "grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]" : ""}>
             <Reveal>
-              <SectionHead heading={c.problem.heading} body={c.problem.body} />
+              {photo ? (
+                <SectionHead heading={c.problem.heading} body={c.problem.body} />
+              ) : (
+                <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+                  <SectionHead heading={c.problem.heading} />
+                  <p className="max-w-2xl text-pretty text-lg leading-relaxed text-steel">{c.problem.body}</p>
+                </div>
+              )}
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line-strong">
-                <Image src={problemImg.src} alt={problemImg.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-              </div>
-            </Reveal>
+            {photo && (
+              <Reveal delay={0.1}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line-strong">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                </div>
+              </Reveal>
+            )}
           </Container>
         </section>
 
