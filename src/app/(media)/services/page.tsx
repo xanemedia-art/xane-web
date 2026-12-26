@@ -65,7 +65,7 @@ export default function Page() {
         })}
 
         <section className="relative overflow-hidden border-t border-line py-28 text-center">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_49_49/0.34),transparent_72%)]" />
           <Container className="relative">
             <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-extrabold leading-[1.05]"><RedEnd>{mediaHome.close.heading}</RedEnd></h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-steel">{mediaHome.close.body}</p>

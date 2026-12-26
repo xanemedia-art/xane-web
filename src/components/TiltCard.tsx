@@ -26,14 +26,14 @@ export default function TiltCard({ children, className = "" }: { children: React
       ref={ref}
       onPointerMove={move}
       onPointerLeave={leave}
-      className={`group relative overflow-hidden rounded-2xl border border-line bg-graphite transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] hover:border-line-strong hover:shadow-[0_28px_60px_-28px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_46_46/0.18)] ${className}`}
+      className={`group relative overflow-hidden rounded-2xl border border-line bg-graphite transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] hover:border-line-strong hover:shadow-[0_28px_60px_-28px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_49_49/0.18)] ${className}`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgb(255 46 46 / 0.12), transparent 60%)",
+            "radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgb(255 49 49 / 0.12), transparent 60%)",
         }}
       />
       {children}

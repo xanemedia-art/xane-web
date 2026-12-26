@@ -49,7 +49,7 @@ export default function Cursor() {
       if (ring.current) {
         const s = hovering ? 1.9 : 1;
         ring.current.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) scale(${s})`;
-        ring.current.style.backgroundColor = hovering ? "rgb(255 46 46 / 0.12)" : "transparent";
+        ring.current.style.backgroundColor = hovering ? "rgb(255 49 49 / 0.12)" : "transparent";
       }
       id = requestAnimationFrame(tick);
     };

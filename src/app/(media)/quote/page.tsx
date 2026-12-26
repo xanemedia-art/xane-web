@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <Header />
       <main className="relative overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-[32rem] w-[32rem] rounded-full bg-signal/15 blur-[140px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-24 h-[28rem] w-[28rem] rounded-full bg-signal/10 blur-[140px]" />
         <Container className="relative grid gap-14 pb-28 pt-36 sm:pt-44 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <h1 className="rise text-balance font-display text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-[1.03] tracking-[-0.025em]">{c.h1}</h1>

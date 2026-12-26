@@ -99,7 +99,7 @@ function Network({ pointer, reduce }: { pointer: React.RefObject<{ x: number; y:
             ref={(m) => {
               if (m) peakMats.current[i] = m;
             }}
-            color="#ff2e2e"
+            color="#ff3131"
             transparent
           />
         </mesh>

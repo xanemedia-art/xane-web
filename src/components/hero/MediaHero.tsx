@@ -97,7 +97,7 @@ export default function MediaHero({
             sizes="(min-width: 864px) 100vw, 864px"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(38%_46%_at_77%_44%,rgb(255_46_46/0.17),transparent_74%)] mix-blend-screen" />
+          <div className="absolute inset-0 bg-[radial-gradient(38%_46%_at_77%_44%,rgb(255_49_49/0.17),transparent_74%)] mix-blend-screen" />
           <svg viewBox="0 0 1672 941" className="absolute inset-0 size-full" fill="none">
             <defs>
               <radialGradient id="ridge-glow">
@@ -156,7 +156,7 @@ export default function MediaHero({
         <Container className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
           {proofFacts.map((item) => (
             <div key={item.label} className="py-4 sm:py-5">
-              <p className="font-display text-xl font-semibold tabular-nums tracking-[-0.02em] text-paper sm:text-2xl">
+              <p className="font-display text-[1.05rem] min-[360px]:whitespace-nowrap font-semibold tabular-nums tracking-[-0.02em] text-paper sm:text-2xl">
                 {item.value}
               </p>
               <p className="mt-0.5 text-sm text-steel">{item.label}</p>

@@ -86,7 +86,7 @@ export default function QuoteWizard() {
   if (done) {
     return (
       <div role="status" className="text-center">
-        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-signal text-white">
+        <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-signal text-void">
           <Check className="size-8" aria-hidden="true" />
         </span>
         <h2 className="mt-6 font-display text-3xl font-semibold">Your quote request is in</h2>
@@ -118,7 +118,7 @@ export default function QuoteWizard() {
         ))}
       </ol>
 
-      <h2 ref={heading} tabIndex={-1} className="font-display text-2xl font-semibold outline-none">
+      <h2 ref={heading} tabIndex={-1} className="font-display text-2xl font-semibold outline-none!">
         {["What do you need?", "Tell us about your business", "When and how much?", "Where do we reply?"][step]}
       </h2>
       <p className="mt-1 text-sm text-steel">Step {step + 1} of 4</p>
@@ -154,11 +154,11 @@ export default function QuoteWizard() {
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="grid gap-2 text-sm text-steel">
               Your name
-              <input value={data.name} onChange={set("name")} autoComplete="name" className={field} aria-invalid={error?.field === "name"} />
+              <input value={data.name} onChange={set("name")} autoComplete="name" className={field} aria-invalid={error?.field === "name"} aria-describedby={error?.field === "name" ? "quote-error" : undefined} />
             </label>
             <label className="grid gap-2 text-sm text-steel">
               Business name
-              <input value={data.business} onChange={set("business")} autoComplete="organization" className={field} aria-invalid={error?.field === "business"} />
+              <input value={data.business} onChange={set("business")} autoComplete="organization" className={field} aria-invalid={error?.field === "business"} aria-describedby={error?.field === "business" ? "quote-error" : undefined} />
             </label>
             <label className="grid gap-2 text-sm text-steel sm:col-span-2">
               Website or Instagram (optional)
@@ -194,11 +194,11 @@ export default function QuoteWizard() {
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="grid gap-2 text-sm text-steel">
               WhatsApp or phone
-              <input value={data.phone} onChange={set("phone")} type="tel" autoComplete="tel" className={field} aria-invalid={error?.field === "phone"} />
+              <input value={data.phone} onChange={set("phone")} type="tel" autoComplete="tel" className={field} aria-invalid={error?.field === "phone"} aria-describedby={error?.field === "phone" ? "quote-error" : undefined} />
             </label>
             <label className="grid gap-2 text-sm text-steel">
               Email
-              <input value={data.email} onChange={set("email")} type="email" autoComplete="email" className={field} aria-invalid={error?.field === "email"} />
+              <input value={data.email} onChange={set("email")} type="email" autoComplete="email" className={field} aria-invalid={error?.field === "email"} aria-describedby={error?.field === "email" ? "quote-error" : undefined} />
             </label>
             <p className="text-sm text-steel sm:col-span-2">Add at least one. Your details are only used to reply to this request.</p>
           </div>
@@ -209,7 +209,7 @@ export default function QuoteWizard() {
       <input ref={honeypot} name="company_fax" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
 
       {error && (
-        <p role="alert" className="mt-4 rounded-2xl border border-signal/40 bg-signal/10 px-4 py-3 text-sm text-paper">
+        <p id="quote-error" role="alert" className="mt-4 rounded-2xl border border-signal/40 bg-signal/10 px-4 py-3 text-sm text-paper">
           {error.text}
         </p>
       )}

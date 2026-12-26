@@ -210,7 +210,7 @@ export default function Home() {
 
         {/* Close */}
         <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-32">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_49_49/0.34),transparent_72%)]" />
           <Container className="relative text-center">
             <h2
               id="close-h"

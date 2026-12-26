@@ -20,7 +20,7 @@ The live site uses an imitation of the logo, a generic concrete hero and near-id
 |---|---|---|
 | GSAP + ScrollTrigger | The homepage mountain scene, and lighting up the CRM diagram on scroll | Menus, hovers, inner pages |
 | Motion | Service screen switching, menu and small state changes | Scroll scenes |
-| shadcn/ui | Mobile menu, questions list, quote form fields and error states | Marketing layout |
+| shadcn/ui | Mobile menu, questions list (the quote form keeps its own fields) | Marketing layout |
 | Taste Skill | Layout and wording rules, final browser check | Replacing the brand's own look |
 | Impeccable, UI/UX Pro Max | Contrast, spacing, accessibility and phone checks | |
 | Graphify | Finding what each change affects | |

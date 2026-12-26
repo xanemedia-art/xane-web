@@ -16,7 +16,7 @@
   --p-bone-50: #f4f3ef;
   --p-slate-400: #9da3ad;
   --p-slate-500: #707783;
-  --p-crimson-500: #ff2e2e;
+  --p-crimson-500: #ff3131;
   --p-crimson-400: #ff4a4a;
   --p-crimson-300: #ff6e6e;
   --p-emerald-500: #25d366;
@@ -267,7 +267,7 @@ body {
 
   /* The small red gradient: last word of the opening and closing headlines only. */
   .red-end {
-    background: linear-gradient(100deg, var(--p-bone-50) 4%, var(--p-crimson-400) 62%, var(--p-crimson-500));
+    background: linear-gradient(100deg, #fff 4%, var(--p-crimson-400) 62%, var(--p-crimson-500));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

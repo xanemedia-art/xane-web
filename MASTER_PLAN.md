@@ -5,7 +5,7 @@
 
 | Site | Domain | Sells | Theme |
 |---|---|---|---|
-| **Xane Media** | `xanemedia.consulting` | Web development, CRMs, databases, automation, consulting, brand production | One theme: dark ("Signal": black, white, red `#FF2E2E`) |
+| **Xane Media** | `xanemedia.consulting` | Web development, CRMs, databases, automation, consulting, brand production | One theme: dark ("Signal": black, white, red `#FF3131`) |
 | **Xane Experiences** | `experiences.xanemedia.consulting` | **B2B only:** hotel, resort and restaurant management, marketing and automation, sold to owners. No packages or bookings sold to travellers. | One theme: light ("Altitude": snow, stone, pine, copper) |
 
 Every page and every service has its own URL. Leads, enquiries and content live in a real database with an admin panel.

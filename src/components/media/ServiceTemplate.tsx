@@ -56,7 +56,7 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
       <main>
         {/* Hero */}
         <section className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-signal/15 blur-[140px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-signal/10 blur-[140px]" />
           <Container className="relative grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
             <div>
               <nav aria-label="Breadcrumb" className="rise mb-3 text-sm text-steel">
@@ -193,7 +193,7 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
 
         {/* Close */}
         <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-36">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_49_49/0.34),transparent_72%)]" />
           <Container className="relative text-center">
             <h2 id="close-h" className="mx-auto max-w-3xl text-balance font-display text-[clamp(2.2rem,5vw,4rem)] font-extrabold leading-[1.04]">
               <RedEnd>{mediaHome.close.heading}</RedEnd>

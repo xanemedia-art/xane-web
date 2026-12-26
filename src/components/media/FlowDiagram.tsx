@@ -290,7 +290,7 @@ export default function FlowDiagram() {
 
           {/* Center Core Hub */}
           <div className="dg-core relative z-10 flex flex-col items-center justify-center self-center rounded-2xl border border-signal/70 bg-void px-3 py-5 text-center shadow-[0_14px_32px_-16px_rgb(0_0_0/0.95)]">
-            <span className="mb-2.5 flex size-10 items-center justify-center rounded-xl bg-signal text-white shadow-[0_6px_16px_-6px_rgb(255_46_46/0.6)]">
+            <span className="mb-2.5 flex size-10 items-center justify-center rounded-xl bg-signal text-white shadow-[0_6px_16px_-6px_rgb(255_49_49/0.6)]">
               <Workflow className="size-5" strokeWidth={1.85} />
             </span>
             <p className="font-display text-[0.95rem] font-semibold leading-none tracking-[-0.01em] text-paper">

@@ -119,7 +119,7 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
   if (tone === "media") {
     return (
       <section className="relative mt-8 overflow-hidden rounded-3xl border border-line-strong bg-graphite px-6 py-20 text-center sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_46_46/0.34),transparent_72%)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_85%_at_50%_118%,rgb(255_49_49/0.34),transparent_72%)]" />
         <div className="relative">
           <h2 className="mx-auto max-w-3xl text-balance font-display text-[clamp(2rem,4.5vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.03em] text-paper">
             <RedEnd>{heading}</RedEnd>

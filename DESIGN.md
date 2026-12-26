@@ -16,7 +16,7 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 
 ## 2. Xane Media (`xanemedia.consulting`) — Architectural Signal
 
-- **Surface:** Obsidian dark (`--p-obs-950` `#060607`, `--p-obs-900` `#0d0e11`, `--p-obs-850` `#141517`, `--p-bone-50` `#f4f3ef`, `--p-slate-400` `#9da3ad`, `--p-crimson-500` `#ff2e2e`).
+- **Surface:** Obsidian dark (`--p-obs-950` `#060607`, `--p-obs-900` `#0d0e11`, `--p-obs-850` `#141517`, `--p-bone-50` `#f4f3ef`, `--p-slate-400` `#9da3ad`, `--p-crimson-500` `#ff3131`, the red in the logo file).
 - **Typography:**
   - Display / Headings: **`Archivo`** in its wide cut (`font-stretch: 122%`, set on `.font-display`), echoing the wide, heavy logo
   - Body / UI: **`Archivo`** at normal width
@@ -26,7 +26,7 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 - **Hero (`MediaHero.tsx`):** Night ridge with red network lights (`hero-mountains.jpg`). GSAP lights the ridge once on load and runs a light down it on scroll. AI-made atmosphere: never present it as a real place.
 - **Client work (`ClientWork.tsx`):** Real photographs straight after the hero. Kriday Villa, Fyra Group and Himalayan Kothi run large; clients with 360-640 px files stay small.
 - **Service screens (`Screens.tsx`, mapped in `src/content/media-groups.ts`):** One white screen per service on the black page, captioned "Sample screen". No speeds, results, ratings or client names inside a screen. Photographs appear on service pages only where they show that exact work.
-- **Red gradient (owner request, keep it small):** `.red-end` on the last word of the opening and closing headlines (`RedEnd` in `Kit.tsx`), a faint glow behind the peak, and a low glow under the closing call to action. Nowhere else.
+- **Red gradient (owner request, keep it small):** `.red-end` on the last word of the opening and closing headlines (`RedEnd` in `Kit.tsx`), a faint glow behind the peak, a low glow under the closing call to action, and one faint corner glow at the top of inner pages. Nowhere else.
 - **Buttons:** Black text on red (5.7:1). White on red is only 3.7:1, so it is not used for text.
 - **Labels:** Sentence case. No uppercase code-style labels, and numbers only on real steps.
 

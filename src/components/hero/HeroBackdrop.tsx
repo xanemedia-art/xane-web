@@ -51,7 +51,7 @@ export default function HeroBackdrop() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(540px circle at var(--mx, 68%) var(--my, 38%), rgb(255 46 46 / 0.13), transparent 62%)",
+            "radial-gradient(540px circle at var(--mx, 68%) var(--my, 38%), rgb(255 49 49 / 0.13), transparent 62%)",
         }}
       />
       {/* Seamless dissolve into page ground */}
