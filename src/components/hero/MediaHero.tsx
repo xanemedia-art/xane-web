@@ -85,7 +85,7 @@ export default function MediaHero({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 bottom-10 -z-10 aspect-[1672/941] w-full min-w-[54rem] sm:-bottom-6 sm:right-0"
+        className="pointer-events-none absolute -right-28 bottom-10 -z-10 aspect-[1672/941] w-full min-w-[54rem] sm:-bottom-16 sm:right-0"
       >
         <div className="ridge-scene absolute inset-0 origin-bottom [mask-image:linear-gradient(to_bottom,transparent,black_24%)]">
           <Image
@@ -135,7 +135,7 @@ export default function MediaHero({
 
       <div className="hero-copy my-auto pb-60 pt-4 sm:pb-36 sm:pt-6">
         <Container>
-          <h1 className="rise max-w-[15ch] text-balance font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper">
+          <h1 className="rise max-w-[19ch] text-balance font-display text-[clamp(2.7rem,6.2vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-paper">
             {h1}
           </h1>
           <p

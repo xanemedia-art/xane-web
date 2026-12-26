@@ -48,10 +48,10 @@ web
 
 ## Brand Commitments
 
-- **Xane Media** logo: "XΛNE MEDiΛ" in white with a red offset shadow, tagline "Production & Management Co. · Estd. 2020" (source file misspells "MANAGEMNT"; the site uses the correct spelling).
+- **Xane Media** logo: the supplied artwork, white with a red offset shadow. The site shows only the XANE MEDIA part; the tagline is left off because the source file misspells it "MANAGEMNT".
 - **Xane Experiences** logo: "XΛNE" in thin black geometric caps over widely spaced "EXPERIENCES".
 - Voice: plain, confident, specific. No "world-class" or "leading" claims.
-- Owner-requested experience on Xane Media: liquid glass, custom cursor, hover and scroll effects, magnetic buttons, card tilt, one 3D scene. These are binding even where a skill's defaults say otherwise.
+- Owner-requested experience on Xane Media: liquid glass, custom cursor, hover and scroll effects, magnetic buttons, card tilt, one 3D scene (the night mountain opening takes this role). These are binding even where a skill's defaults say otherwise.
 
 ## Evidence on Hand
 

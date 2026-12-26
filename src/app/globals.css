@@ -260,20 +260,6 @@ body {
     background-size: 72px 72px;
   }
 
-  /* Lit calm backdrop panels behind dark UI fragments (Taste cards.md) */
-  .lit-panel-sand {
-    background: radial-gradient(120% 90% at 15% 10%, #ebe1d1 0%, var(--p-panel-sand) 58%, #bfb19c 100%);
-  }
-  .lit-panel-sky {
-    background: radial-gradient(120% 90% at 85% 12%, #dae5ee 0%, var(--p-panel-sky) 56%, #a6b7c7 100%);
-  }
-  .lit-panel-sage {
-    background: radial-gradient(120% 90% at 20% 15%, #dfe7d9 0%, var(--p-panel-sage) 58%, #aebaa6 100%);
-  }
-  .lit-panel-stone {
-    background: radial-gradient(120% 90% at 80% 10%, #e4dfd8 0%, var(--p-panel-stone) 58%, #b7b0a5 100%);
-  }
-
   /* Taste-compliant directional underline link */
   .ink-link {
     position: relative;

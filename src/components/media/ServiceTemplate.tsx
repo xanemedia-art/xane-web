@@ -59,8 +59,8 @@ export default function ServiceTemplate({ slug, group, c, related }: { slug: str
           <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-20 h-[34rem] w-[34rem] rounded-full bg-signal/15 blur-[140px]" />
           <Container className="relative grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
             <div>
-              <nav aria-label="Breadcrumb" className="rise mb-6 text-sm text-steel">
-                <Link href="/services" className="hover:text-paper">Services</Link>
+              <nav aria-label="Breadcrumb" className="rise mb-3 text-sm text-steel">
+                <Link href="/services" className="inline-flex min-h-11 items-center hover:text-paper">Services</Link>
                 <span aria-hidden="true" className="mx-2">/</span>
                 <span className="text-paper/80">{group}</span>
               </nav>

@@ -1,6 +1,6 @@
 # Xane Media redesign: night mountains
 
-Status: awaiting owner approval. Branch: `redesign/night-mountains`. Nothing is deployed until the owner says so.
+Status: approved and built on 2026-12-26. Branch: `redesign/night-mountains`. Nothing is deployed until the owner says so.
 
 ## Why
 The live site uses an imitation of the logo, a generic concrete hero and near-identical desk photos. Visitors are business owners, mostly on phones, deciding whether to ask for a quote. The site should look like the logo (black, white, red), feel Himalayan, and prove itself with real client work and real-looking product screens.

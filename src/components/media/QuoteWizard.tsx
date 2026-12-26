@@ -109,9 +109,9 @@ export default function QuoteWizard() {
               onClick={() => i < step && go(i)}
               disabled={i > step}
               aria-current={i === step ? "step" : undefined}
-              className="w-full text-left disabled:cursor-default"
+              className="flex min-h-11 w-full flex-col justify-center text-left disabled:cursor-default"
             >
-              <span className={`block h-1 rounded-full transition-colors ${i <= step ? "bg-signal" : "bg-white/10"}`} />
+              <span className={`block h-1 w-full rounded-full transition-colors ${i <= step ? "bg-signal" : "bg-white/10"}`} />
               <span className={`mt-2 hidden text-xs sm:block ${i === step ? "text-paper" : "text-steel"}`}>{s}</span>
             </button>
           </li>

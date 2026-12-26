@@ -129,8 +129,8 @@ export default function FlowDiagram() {
                   )}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[0.82rem] font-medium text-paper">{s.label}</span>
-                  <span className="block truncate text-[0.7rem] text-steel">{s.sub}</span>
+                  <span className="block text-[0.82rem] font-medium leading-tight text-paper">{s.label}</span>
+                  <span className="block truncate text-xs text-steel">{s.sub}</span>
                 </span>
               </div>
             ))}
@@ -145,7 +145,7 @@ export default function FlowDiagram() {
             </span>
             <span className="text-left">
               <span className="block text-[0.82rem] font-semibold leading-none text-paper">Xane CRM</span>
-              <span className="mt-1 block text-[0.68rem] leading-none text-steel">Auto-routed</span>
+              <span className="mt-1 block text-xs leading-none text-steel">Auto-routed</span>
             </span>
           </div>
           <span className="h-px flex-1 bg-line-strong" />
@@ -171,7 +171,7 @@ export default function FlowDiagram() {
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-[0.82rem] font-medium text-paper">{o.label}</span>
-                    <span className="block truncate text-[0.7rem] text-steel">{o.sub}</span>
+                    <span className="block truncate text-xs text-steel">{o.sub}</span>
                   </span>
                 </div>
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-wa/15 text-wa">
@@ -231,7 +231,7 @@ export default function FlowDiagram() {
                     <span className="block truncate text-[0.82rem] font-medium leading-tight text-paper">
                       {s.label}
                     </span>
-                    <span className="mt-0.5 block truncate text-[0.68rem] leading-tight text-steel">
+                    <span className="mt-0.5 block truncate text-xs leading-tight text-steel">
                       {s.sub}
                     </span>
                   </span>
@@ -296,7 +296,7 @@ export default function FlowDiagram() {
             <p className="font-display text-[0.95rem] font-semibold leading-none tracking-[-0.01em] text-paper">
               Xane CRM
             </p>
-            <p className="mt-1.5 text-[0.68rem] leading-none text-steel">One pipeline</p>
+            <p className="mt-1.5 text-xs leading-none text-steel">One pipeline</p>
           </div>
 
           {/* Right SVG Rail Layer (hairlines + bone-white gradient comets) */}
@@ -366,7 +366,7 @@ export default function FlowDiagram() {
                       <span className="block truncate text-[0.82rem] font-medium leading-tight text-paper">
                         {o.label}
                       </span>
-                      <span className="mt-0.5 block truncate text-[0.68rem] leading-tight text-steel">
+                      <span className="mt-0.5 block truncate text-xs leading-tight text-steel">
                         {o.sub}
                       </span>
                     </span>
@@ -395,7 +395,7 @@ export default function FlowDiagram() {
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Play flow animation" : "Pause flow animation"}
             aria-pressed={paused}
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong bg-panel-hi text-paper transition-colors hover:border-paper/40 hover:bg-white/15"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line-strong bg-panel-hi text-paper transition-colors hover:border-paper/40 hover:bg-white/15"
           >
             {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
           </button>

@@ -26,8 +26,8 @@ export default function Page() {
           <ul className="mt-6 grid gap-1 text-sm">
             {mediaServices.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}#questions`} className="inline-flex min-h-9 items-center text-steel hover:text-paper">
-                  {s.title} <span className="ml-2 tabular-nums text-steel/60">{mediaServiceCopy[s.slug]?.faqs.length}</span>
+                <Link href={`/services/${s.slug}#questions`} className="inline-flex min-h-11 items-center text-steel hover:text-paper">
+                  {s.title} <span className="ml-2 tabular-nums text-steel">{mediaServiceCopy[s.slug]?.faqs.length}</span>
                 </Link>
               </li>
             ))}

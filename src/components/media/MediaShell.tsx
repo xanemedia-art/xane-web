@@ -35,11 +35,11 @@ export default function MediaShell({
           <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-24 h-[28rem] w-[28rem] rounded-full bg-signal/10 blur-[140px]" />
           <div className={`relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-6 ${aside ? "lg:grid-cols-[1.05fr_0.95fr]" : ""}`}>
             <div>
-              <nav aria-label="Breadcrumb" className="rise mb-6 flex items-center gap-2 text-sm text-steel">
-                <Link href="/" className="transition-colors hover:text-paper">Home</Link>
+              <nav aria-label="Breadcrumb" className="rise mb-3 flex items-center gap-2 text-sm text-steel">
+                <Link href="/" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-paper">Home</Link>
                 <span aria-hidden="true" className="text-steel/40">/</span>
                 {crumbHref ? (
-                  <Link href={crumbHref} className="flex items-center transition-colors hover:text-paper max-lg:min-h-11">{eyebrow}</Link>
+                  <Link href={crumbHref} className="inline-flex min-h-11 items-center transition-colors hover:text-paper">{eyebrow}</Link>
                 ) : (
                   <span className="text-paper/85">{eyebrow}</span>
                 )}
@@ -72,8 +72,8 @@ export default function MediaShell({
 export function MediaFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-graphite">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-5">
-        <div className="flex flex-col justify-between gap-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-16 sm:px-6 lg:grid-cols-5">
+        <div className="col-span-2 flex flex-col justify-between gap-6 lg:col-span-1">
           <div>
             <Logo className="h-16" />
             <p className="mt-5 text-sm text-steel">
@@ -99,7 +99,7 @@ export function MediaFooter() {
         </nav>
 
         <nav aria-label="More services" className="grid content-start text-sm text-steel lg:gap-2.5">
-          <p aria-hidden="true" className="mb-1 hidden text-sm sm:block">&nbsp;</p>
+          <p aria-hidden="true" className="mb-1 text-sm">&nbsp;</p>
           {mediaServices.slice(7).map((s) => (
             <Link key={s.slug} href={`/services/${s.slug}`} className="flex items-center transition-colors hover:text-paper max-lg:min-h-11">{s.title}</Link>
           ))}

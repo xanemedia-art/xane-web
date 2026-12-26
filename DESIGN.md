@@ -20,11 +20,14 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 - **Typography:**
   - Display / Headings: **`Bricolage Grotesque`** (`400–800`, tight `-0.03em` to `-0.035em` tracking)
   - Body / UI: **`Geist`**
-  - Logo Mark only: **`Unbounded`** (`XΛNE MEDiΛ` with red offset shadow `.signal-shadow`)
+  - Logo: the supplied artwork (`public/images/brand/xane-media-mark.png`, via `Logo.tsx`). Never typed, redrawn, recoloured or animated.
   - Code / data / URLs only: **`JetBrains Mono`**
-- **UI Fragments (`Mocks.tsx`):** Dark UI panels sit inside **lit backdrop fields** (`.lit-panel-sand | sky | sage | stone`) for clear 3:1 separation (never 4-layer dark-on-dark).
 - **Architecture Diagram (`FlowDiagram.tsx`):** Taste `bowtie-events` + `lanes-agent` HTML-over-SVG layout — crisp DOM nodes with official `simple-icons` marks on light tiles, hairline rounded cubic rails, gradient comet trails on a single `3.2s` staggered loop, interactive path highlight on hover/focus, and a `32px` Pause/Play disc. Mobile (`<768px`) renders a clean static vertical stack.
-- **Photography (`src/content/media-service-images.ts`):** All 14 service pages own a unique, text-matched editorial photograph (dark timber desk, misty pine window, single crimson accent) — zero shared generic placeholders.
+- **Hero (`MediaHero.tsx`):** Night ridge with red network lights (`hero-mountains.jpg`). GSAP lights the ridge once on load and runs a light down it on scroll. AI-made atmosphere: never present it as a real place.
+- **Client work (`ClientWork.tsx`):** Real photographs straight after the hero. Kriday Villa, Fyra Group and Himalayan Kothi run large; clients with 360-640 px files stay small.
+- **Service screens (`Screens.tsx`, mapped in `src/content/media-groups.ts`):** One white screen per service on the black page, captioned "Sample screen". No speeds, results, ratings or client names inside a screen. Photographs appear on service pages only where they show that exact work.
+- **Buttons:** Black text on red (5.7:1). White on red is only 3.7:1, so it is not used for text.
+- **Labels:** Sentence case in Geist. No uppercase code-style labels, and numbers only on real steps.
 
 ---
 
@@ -43,6 +46,6 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 
 - **Zero eyebrow/kicker labels above headings** (`craft-floor.md` ban).
 - **Zero scroll-hidden opacity traps:** `Reveal.tsx` renders visible at rest; `Lenis` smooth scroll is retired for crisp native scrolling.
-- **Motion discipline:** Single hero entrance on load, crisp hover/press micro-interactions (`--m-in`/`--m-out`/`--m-press`), `2px` card lift, `1.03` photo zoom, directional underlines, `FlowDiagram` comet loop with pause disc, full `prefers-reduced-motion` support.
+- **Motion discipline:** One library per effect. GSAP + ScrollTrigger: the Xane Media hero and the `FlowDiagram` route lighting. Motion: switching service screens. CSS: page entrance (`.page-in`), hover and press (`--m-in`/`--m-out`/`--m-press`), `2px` card lift, diagram comets with a pause button. With `prefers-reduced-motion` every page is fully visible and still; never render a page hidden and rely on JavaScript to reveal it.
 - **Always-open FAQ lists:** Scannable `<dl>` Q&A layout on both homepages and inner templates (`Faqs`).
 - **Official brand icons:** All third-party tools/platforms render authentic `simple-icons` SVGs via `src/components/BrandLogo.tsx` (zero fake approximations or emojis).

@@ -160,13 +160,13 @@ export default function Header() {
             >
               <Menu className="size-5" aria-hidden="true" />
             </SheetTrigger>
-            <SheetContent side="right" className="w-[min(92vw,26rem)] overflow-y-auto border-line bg-graphite p-6 text-paper">
+            <SheetContent side="right" className="w-[min(92vw,26rem)] overflow-y-auto border-line bg-graphite p-6 text-paper [&_[data-slot=sheet-close]]:size-11">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <Logo className="mb-6 h-11" />
+              <Logo className="mb-6 h-11 self-start" />
               <Accordion className="w-full">
                 <AccordionItem value="services" className="border-line">
                   <AccordionTrigger className={`${navText} text-paper`}>Services</AccordionTrigger>
-                  <AccordionContent>
+                  <AccordionContent className="[&_a]:no-underline">
                     {groups.map((g) => (
                       <div key={g.label} className="mb-4">
                         <p className="mb-1 px-2 text-sm text-steel">{g.label}</p>
@@ -186,7 +186,7 @@ export default function Header() {
                 </AccordionItem>
                 <AccordionItem value="industries" className="border-line">
                   <AccordionTrigger className={`${navText} text-paper`}>Industries</AccordionTrigger>
-                  <AccordionContent>
+                  <AccordionContent className="[&_a]:no-underline">
                     {mediaIndustries.map((i) => (
                       <Link
                         key={i.slug}
