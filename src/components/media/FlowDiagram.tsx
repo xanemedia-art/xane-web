@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import {
   BarChart3,
   BellRing,
@@ -22,6 +25,8 @@ import { BrandIcon, type BrandKey } from "@/components/BrandLogo";
  *   to all 3 automated lanes and restarts the 3.2s comet cycle.
  * - Includes a solid 32px Pause/Play disc for accessibility (Taste motion.md).
  */
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type SourceNode = {
   id: string;
@@ -64,6 +69,27 @@ export default function FlowDiagram() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [cycleKey, setCycleKey] = useState(0);
+  const root = useRef<HTMLElement>(null);
+
+  // Lights the route once, in the order an enquiry travels it. Resting state is fully visible.
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+        const line = { strokeDasharray: "100 0", stroke: "var(--p-crimson-400)", duration: 0.55, stagger: 0.08, ease: "power2.inOut" };
+        const node = { opacity: 1, duration: 0.4, stagger: 0.08, ease: "power2.out" };
+        const all = ".dg-in, .dg-in-line, .dg-core, .dg-out-line, .dg-out";
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", once: true } })
+          .fromTo(".dg-in", { opacity: 0.3 }, node)
+          .fromTo(".dg-in-line", { strokeDasharray: "0 100" }, line, "-=0.35")
+          .fromTo(".dg-core", { opacity: 0.3 }, { opacity: 1, duration: 0.35 }, "-=0.2")
+          .fromTo(".dg-out-line", { strokeDasharray: "0 100" }, line, "-=0.1")
+          .fromTo(".dg-out", { opacity: 0.3 }, node, "-=0.4")
+          .set(all, { clearProps: "all" }, "+=0.35");
+      });
+    },
+    { scope: root },
+  );
 
   const handleEnter = (id: string) => {
     setActiveId(id);
@@ -76,6 +102,7 @@ export default function FlowDiagram() {
 
   return (
     <figure
+      ref={root}
       role="img"
       aria-label="Leads from your website, WhatsApp, Meta ads and Google Maps flow into one Xane CRM core, which sends follow-up reminders, quotes and payment links, and a daily summary sheet."
       className={`relative w-full rounded-2xl border border-line bg-graphite p-5 sm:p-7 ${
@@ -85,14 +112,14 @@ export default function FlowDiagram() {
       {/* Mobile (< md): razor-sharp static vertical flow */}
       <div className="grid gap-5 md:hidden" aria-hidden="true">
         <div>
-          <p className="mb-2.5 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-steel">
+          <p className="mb-2.5 text-sm font-medium text-steel">
             Inbound sources
           </p>
           <div className="grid grid-cols-2 gap-2.5">
             {sources.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center gap-2.5 rounded-xl border border-line bg-panel-hi px-3 py-2.5"
+                className="dg-in flex items-center gap-2.5 rounded-xl border border-line bg-panel-hi px-3 py-2.5"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white">
                   {s.brand ? (
@@ -112,7 +139,7 @@ export default function FlowDiagram() {
 
         <div className="flex items-center gap-3">
           <span className="h-px flex-1 bg-line-strong" />
-          <div className="inline-flex items-center gap-2.5 rounded-xl border border-signal/70 bg-void px-4 py-2.5 shadow-[0_8px_24px_-10px_rgb(0_0_0/0.8)]">
+          <div className="dg-core inline-flex items-center gap-2.5 rounded-xl border border-signal/70 bg-void px-4 py-2.5 shadow-[0_8px_24px_-10px_rgb(0_0_0/0.8)]">
             <span className="flex size-7 items-center justify-center rounded-lg bg-signal text-white">
               <Workflow className="size-3.5" strokeWidth={2} />
             </span>
@@ -125,14 +152,14 @@ export default function FlowDiagram() {
         </div>
 
         <div>
-          <p className="mb-2.5 text-[0.72rem] font-medium uppercase tracking-[0.14em] text-steel">
+          <p className="mb-2.5 text-sm font-medium text-steel">
             Automated outcomes
           </p>
           <div className="grid gap-2.5">
             {outputs.map((o) => (
               <div
                 key={o.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-line bg-panel-hi px-3.5 py-2.5"
+                className="dg-out flex items-center justify-between gap-3 rounded-xl border border-line bg-panel-hi px-3.5 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white">
@@ -159,10 +186,10 @@ export default function FlowDiagram() {
       {/* Desktop (md+): Taste bowtie HTML-over-SVG hairline + gradient comets */}
       <div className="hidden md:block">
         <div className="mb-4 flex items-center justify-between px-1">
-          <span className="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-steel">
+          <span className="text-sm font-medium text-steel">
             Inbound sources
           </span>
-          <span className="text-[0.72rem] font-medium uppercase tracking-[0.14em] text-steel">
+          <span className="text-sm font-medium text-steel">
             Automated outcomes
           </span>
         </div>
@@ -185,7 +212,7 @@ export default function FlowDiagram() {
                   onMouseLeave={handleLeave}
                   onFocus={() => handleEnter(s.id)}
                   onBlur={handleLeave}
-                  className={`flex min-w-0 w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,opacity,transform] duration-150 ${
+                  className={`dg-in flex min-w-0 w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,opacity,transform] duration-150 ${
                     selected
                       ? "border-signal/60 bg-panel-hi -translate-y-px"
                       : dimmed
@@ -234,6 +261,7 @@ export default function FlowDiagram() {
               return (
                 <g key={s.id}>
                   <path
+                    className="dg-in-line"
                     d={inPath(y)}
                     fill="none"
                     pathLength={100}
@@ -261,7 +289,7 @@ export default function FlowDiagram() {
           </svg>
 
           {/* Center Core Hub */}
-          <div className="relative z-10 flex flex-col items-center justify-center self-center rounded-2xl border border-signal/70 bg-void px-3 py-5 text-center shadow-[0_14px_32px_-16px_rgb(0_0_0/0.95)]">
+          <div className="dg-core relative z-10 flex flex-col items-center justify-center self-center rounded-2xl border border-signal/70 bg-void px-3 py-5 text-center shadow-[0_14px_32px_-16px_rgb(0_0_0/0.95)]">
             <span className="mb-2.5 flex size-10 items-center justify-center rounded-xl bg-signal text-white shadow-[0_6px_16px_-6px_rgb(255_46_46/0.6)]">
               <Workflow className="size-5" strokeWidth={1.85} />
             </span>
@@ -291,6 +319,7 @@ export default function FlowDiagram() {
               return (
                 <g key={o.id}>
                   <path
+                    className="dg-out-line"
                     d={outPath(y)}
                     fill="none"
                     pathLength={100}
@@ -321,7 +350,7 @@ export default function FlowDiagram() {
               return (
                 <div
                   key={o.id}
-                  className={`flex min-w-0 w-full items-center justify-between gap-2 rounded-xl border px-3 py-3 transition-[border-color,background-color] duration-150 ${
+                  className={`dg-out flex min-w-0 w-full items-center justify-between gap-2 rounded-xl border px-3 py-3 transition-[border-color,background-color] duration-150 ${
                     lit ? "border-line-strong bg-panel-hi" : "border-line bg-panel"
                   }`}
                 >

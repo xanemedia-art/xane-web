@@ -48,14 +48,14 @@ export function PrimaryButton({
     <Magnetic>
       <Link
         href={href}
-        className={`t-btn group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-signal font-semibold tracking-tight text-white shadow-[0_12px_28px_-12px_rgb(255_46_46/0.55)] hover:bg-signal-hover ${
+        className={`t-btn group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-signal font-semibold tracking-tight text-void shadow-[0_12px_28px_-12px_rgb(255_46_46/0.55)] hover:bg-signal-hover ${
           large ? "min-h-15 px-9 text-base sm:text-lg" : "min-h-13 px-7 text-[0.92rem]"
         }`}
       >
         {children}
         <span
           aria-hidden="true"
-          className="inline-flex size-6 items-center justify-center rounded-full bg-white/15 transition-transform duration-150 group-hover:translate-x-[3px]"
+          className="inline-flex size-6 items-center justify-center rounded-full bg-void/12 transition-transform duration-150 group-hover:translate-x-[3px]"
         >
           <ArrowUpRight className="size-3.5" />
         </span>

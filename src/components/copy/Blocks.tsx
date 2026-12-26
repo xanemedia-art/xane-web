@@ -61,7 +61,7 @@ export function Cards({ tone, items, numbered = false }: { tone: Tone; items: It
         <li key={i.title} className="border-t border-line pt-6">
           {numbered && (
             <span className="mb-5 flex size-10 items-center justify-center rounded-full border border-signal/70 bg-void text-xs font-semibold tabular-nums text-signal">
-              0{n + 1}
+              {n + 1}
             </span>
           )}
           <h3 className="font-display text-lg font-semibold tracking-[-0.015em] text-paper sm:text-xl">{i.title}</h3>

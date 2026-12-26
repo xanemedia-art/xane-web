@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import type { Entry } from "@/content/sitemap";
 
-/** Editorial numbered link rows used by the industries and locations hubs. */
+/** Editorial link rows used by the industries and locations hubs. */
 export default function RowList({ items, base }: { items: Entry[]; base: string }) {
   return (
     <ul className="mt-8 divide-y divide-line border-y border-line">
@@ -12,9 +12,6 @@ export default function RowList({ items, base }: { items: Entry[]; base: string 
           <Reveal delay={i * 0.04}>
             <Link href={`${base}/${s.slug}`} className="group flex items-center justify-between gap-6 py-7 transition-colors hover:bg-white/[0.015] sm:px-3">
               <span className="flex items-baseline gap-5">
-                <span className="font-mono text-xs tabular-nums text-signal/80">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <span>
                   <span className="block font-display text-2xl font-semibold tracking-[-0.02em] text-paper transition-colors group-hover:text-white sm:text-3xl">
                     {s.title}

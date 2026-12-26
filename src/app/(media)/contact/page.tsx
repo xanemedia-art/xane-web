@@ -50,7 +50,7 @@ export default function Page() {
                     Icon && <Icon className="mt-0.5 size-5 shrink-0 text-signal" aria-hidden="true" />
                   )}
                   <div>
-                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">{label}</dt>
+                    <dt className="text-sm text-steel">{label}</dt>
                     <dd className="mt-1 text-lg">
                       {href ? <a href={href} className="underline-offset-4 hover:text-signal hover:underline">{value}</a> : value}
                     </dd>

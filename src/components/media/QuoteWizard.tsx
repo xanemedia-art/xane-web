@@ -137,7 +137,7 @@ export default function QuoteWizard() {
                     aria-pressed={on}
                     onClick={() => toggle(s.slug)}
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm transition-colors ${
-                      on ? "border-signal bg-signal text-white" : "border-line bg-white/[0.04] text-paper/90 hover:border-paper/40"
+                      on ? "border-signal bg-signal text-void" : "border-line bg-white/[0.04] text-paper/90 hover:border-paper/40"
                     }`}
                   >
                     {on && <Check className="size-3.5" aria-hidden="true" />}
@@ -225,7 +225,7 @@ export default function QuoteWizard() {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-14 items-center gap-3 rounded-full bg-signal px-8 font-semibold text-white transition-colors hover:bg-[#ff4a4a] disabled:opacity-60"
+          className="inline-flex min-h-14 items-center gap-3 rounded-full bg-signal px-8 font-semibold text-void transition-colors hover:bg-[#ff4a4a] disabled:opacity-60"
         >
           {step < 3 ? "Next" : pending ? "Sending…" : "Send quote request"}
           <span aria-hidden="true">→</span>

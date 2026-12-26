@@ -18,11 +18,6 @@ export default function Page() {
       eyebrow={c.eyebrow}
       title={c.h1}
       intro={c.sub}
-      aside={
-        <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-line">
-          <Image src="/images/founder.jpg" alt="Portrait placeholder for Shalimar Sharma, founder of Xane Media" fill priority sizes="380px" className="object-cover" />
-        </div>
-      }
     >
       {companies && (
         <section className="border-t border-line py-16 sm:py-20">
@@ -38,7 +33,7 @@ export default function Page() {
             </Reveal>
             <Reveal delay={0.08}>
               <a href={site.experiencesUrl} className="group relative block h-full overflow-hidden rounded-3xl border border-line">
-                <Image src={portfolio[0].image} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-[1.03]" />
+                <Image src={"/images/clients/kriday-exterior.jpg"} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" className="object-cover opacity-40 transition-transform duration-700 group-hover:scale-[1.03]" />
                 <div className="relative p-8">
                   <p className="flex items-center gap-2 font-display text-2xl font-semibold">Xane Experiences <ArrowUpRight className="size-5" aria-hidden="true" /></p>
                   <p className="mt-3 text-paper/85">Marketing, bookings and management for hotels, resorts and restaurants in Himachal.</p>

@@ -27,7 +27,7 @@ const plain = [
   { href: "/contact", label: "Contact" },
 ];
 
-const navText = "font-mono text-[0.72rem] uppercase tracking-[0.16em]";
+const navText = "text-[0.9rem] font-medium";
 
 /** Xane Media header: floating architectural glass bar, mega menus, mobile sheet. */
 export default function Header() {
@@ -57,26 +57,19 @@ export default function Header() {
           <Link href="/" className="rounded-md py-1" aria-label="Xane Media home">
             <Logo />
           </Link>
-          <span className="hidden items-center gap-2 border-l border-line pl-4 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-steel 2xl:inline-flex">
-            <span aria-hidden="true" className="pulse-dot size-1.5 rounded-full bg-signal" />
-            Kullu · HP
-          </span>
         </div>
 
         <NavigationMenu className="hidden xl:flex">
           <NavigationMenuList className="gap-0.5">
             <NavigationMenuItem>
-              <NavigationMenuTrigger className={`${navText} h-9 rounded-full bg-transparent px-3 text-paper/75 hover:bg-white/[0.06] hover:text-paper data-[popup-open]:bg-white/[0.06] data-[popup-open]:text-paper`}>
+              <NavigationMenuTrigger className={`${navText} h-11 rounded-full bg-transparent px-3 text-paper/75 hover:bg-white/[0.06] hover:text-paper data-[popup-open]:bg-white/[0.06] data-[popup-open]:text-paper`}>
                 Services
               </NavigationMenuTrigger>
               <NavigationMenuContent className="w-[min(92vw,60rem)] overflow-hidden rounded-2xl border border-line-strong bg-graphite/95 p-0 shadow-[0_32px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur-2xl">
                 <div className="grid divide-y divide-line md:grid-cols-4 md:divide-x md:divide-y-0">
-                  {groups.map((g, gi) => (
+                  {groups.map((g) => (
                     <div key={g.label} className="p-4">
-                      <p className="mb-3 flex items-center justify-between font-mono text-[0.68rem] uppercase tracking-[0.18em] text-signal">
-                        <span>{g.label}</span>
-                        <span className="text-steel/60">0{gi + 1}</span>
-                      </p>
+                      <p className="mb-2 px-2.5 font-display text-base font-semibold text-paper">{g.label}</p>
                       <ul className="grid gap-1">
                         {g.items.map((s) => (
                           <li key={s.slug}>
@@ -97,7 +90,7 @@ export default function Header() {
                   <p className="text-xs text-steel">Not sure which system fits your business? Tell us the bottleneck.</p>
                   <NavigationMenuLink
                     render={<Link href="/quote" />}
-                    className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-signal transition-colors hover:text-[#ff6b6b]"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-signal transition-colors hover:text-signal-soft"
                   >
                     Get a custom quote <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </NavigationMenuLink>
@@ -106,7 +99,7 @@ export default function Header() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <NavigationMenuTrigger className={`${navText} h-9 rounded-full bg-transparent px-3 text-paper/75 hover:bg-white/[0.06] hover:text-paper data-[popup-open]:bg-white/[0.06] data-[popup-open]:text-paper`}>
+              <NavigationMenuTrigger className={`${navText} h-11 rounded-full bg-transparent px-3 text-paper/75 hover:bg-white/[0.06] hover:text-paper data-[popup-open]:bg-white/[0.06] data-[popup-open]:text-paper`}>
                 Industries
               </NavigationMenuTrigger>
               <NavigationMenuContent className="w-80 rounded-2xl border border-line-strong bg-graphite/95 p-2 shadow-[0_32px_90px_-24px_rgb(0_0_0/0.95)] backdrop-blur-2xl">
@@ -131,7 +124,7 @@ export default function Header() {
                 <NavigationMenuLink
                   render={<Link href={l.href} />}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`${navText} inline-flex h-9 items-center rounded-full px-3 text-paper/75 transition-colors hover:bg-white/[0.06] hover:text-paper aria-[current=page]:bg-white/[0.08] aria-[current=page]:text-paper`}
+                  className={`${navText} inline-flex h-11 items-center rounded-full px-3 text-paper/75 transition-colors hover:bg-white/[0.06] hover:text-paper aria-[current=page]:bg-white/[0.08] aria-[current=page]:text-paper`}
                 >
                   {l.label}
                 </NavigationMenuLink>
@@ -141,7 +134,7 @@ export default function Header() {
             <NavigationMenuItem>
               <a
                 href={site.experiencesUrl}
-                className={`${navText} inline-flex h-9 items-center gap-1 rounded-full px-3 text-paper/65 transition-colors hover:bg-white/[0.06] hover:text-paper`}
+                className={`${navText} inline-flex h-11 items-center gap-1 rounded-full px-3 text-paper/65 transition-colors hover:bg-white/[0.06] hover:text-paper`}
               >
                 Experiences <ArrowUpRight className="size-3.5 text-signal" aria-hidden="true" />
               </a>
@@ -153,7 +146,7 @@ export default function Header() {
           <Magnetic>
             <Link
               href="/quote"
-              className="hidden min-h-10 items-center gap-2 whitespace-nowrap rounded-full bg-signal px-5 text-[0.8rem] font-semibold tracking-tight text-white shadow-[0_8px_28px_-8px_rgb(255_46_46/0.75)] transition-[background-color,transform] duration-200 hover:bg-[#ff4242] active:scale-[0.98] sm:inline-flex"
+              className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-signal px-5 text-sm font-semibold tracking-tight text-void transition-[background-color,transform] duration-200 hover:bg-signal-hover active:scale-[0.98] sm:inline-flex"
             >
               Get a quote
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -174,9 +167,9 @@ export default function Header() {
                 <AccordionItem value="services" className="border-line">
                   <AccordionTrigger className={`${navText} text-paper`}>Services</AccordionTrigger>
                   <AccordionContent>
-                    {groups.map((g, gi) => (
+                    {groups.map((g) => (
                       <div key={g.label} className="mb-4">
-                        <p className="eyebrow mb-1.5 text-[0.66rem]">0{gi + 1} · {g.label}</p>
+                        <p className="mb-1 px-2 text-sm text-steel">{g.label}</p>
                         {g.items.map((s) => (
                           <Link
                             key={s.slug}
@@ -229,12 +222,12 @@ export default function Header() {
               <Link
                 href="/quote"
                 onClick={() => setOpen(false)}
-                className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-full bg-signal text-sm font-semibold text-white"
+                className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-full bg-signal text-sm font-semibold text-void"
               >
                 Get a custom quote
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
-              <a href={site.phoneHref} className="mt-4 block text-center font-mono text-xs text-steel">
+              <a href={site.phoneHref} className="mt-4 flex min-h-11 items-center justify-center text-sm text-steel">
                 {site.phone}
               </a>
             </SheetContent>

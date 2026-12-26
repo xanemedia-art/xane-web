@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: c.metaTitle, description: c.metaDescr
 export default function Page() {
   return (
     <MediaShell eyebrow={c.eyebrow} title={c.h1} intro={c.sub} aside={
-      <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-signal text-white shadow-[0_0_80px_rgb(255_46_46/0.45)]">
+      <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-signal text-white">
         <Check className="size-14" aria-hidden="true" />
       </span>
     }>

@@ -25,7 +25,7 @@ export default function GlobalNotFound() {
             The link may be old, or the page moved when the sites were rebuilt.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={site.mediaUrl} className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-semibold text-white hover:bg-[#ff4a4a]">Go to Xane Media</a>
+            <a href={site.mediaUrl} className="inline-flex min-h-12 items-center rounded-full bg-signal px-6 font-semibold text-void hover:bg-signal-hover">Go to Xane Media</a>
             <a href={site.experiencesUrl} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 hover:border-paper/40">Go to Xane Experiences</a>
           </div>
         </main>

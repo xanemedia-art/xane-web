@@ -58,7 +58,7 @@ export default function QuoteForm() {
                 aria-pressed={on}
                 onClick={() => toggle(n)}
                 className={`min-h-11 rounded-full border px-4 text-sm transition-colors ${
-                  on ? "border-signal bg-signal text-white" : "border-line bg-white/[0.04] text-paper/90 hover:border-paper/40"
+                  on ? "border-signal bg-signal text-void" : "border-line bg-white/[0.04] text-paper/90 hover:border-paper/40"
                 }`}
               >
                 {n}
@@ -88,7 +88,7 @@ export default function QuoteForm() {
 
       <button
         type="submit"
-        className="mt-2 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-signal px-8 font-semibold text-white transition-colors hover:bg-[#ff4a4a]"
+        className="mt-2 inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-signal px-8 font-semibold text-void transition-colors hover:bg-[#ff4a4a]"
       >
         Send on WhatsApp
         <span aria-hidden="true">→</span>
