@@ -1,11 +1,11 @@
 # Graphify: the project's knowledge graph
 
-Graphify (github.com/Graphify-Labs/graphify, v0.9.131) maps this repo's code and Markdown docs into a graph that agents query instead of searching files one by one. The skill lives in `.claude/skills/graphify/`.
+Graphify (github.com/Graphify-Labs/graphify, v0.9.133) maps this repo's code and Markdown docs into a graph that agents query instead of searching files one by one. The skill lives in `.claude/skills/graphify/`.
 
 ## How it is set up here
-- The CLI is installed in an isolated environment, not globally. Its auto-run hooks (before every read/search) and the background MCP server are **not** installed.
+- The CLI is installed with `uv tool install graphifyy`, so `graphify` works from any folder. Its auto-run hooks (before every read/search) and the background MCP server are **not** installed.
 - `.graphifyignore` skips `node_modules/`, `.next/`, the other skills, `public/` and lock files.
-- Windows path-length limit: this repo sits in a very long folder path, so the graph output is kept in a short folder and `graphify-out/` is a link to it. Set `GRAPHIFY_OUT` to that short folder before running commands.
+- The graph is written to `graphify-out/` in the repo (ignored by Git).
 
 ## Commands
 ```bash
