@@ -36,8 +36,8 @@ Raw hex codes belong **only** in Layer 1 of `src/app/globals.css` (and `simple-i
 
 - **Surface:** Warm limestone light (`--p-linen-50` `#f6f3ee`, `--p-linen-0` `#fdfcfa`, `--p-pine-900` `#172b22`, `--p-pine-950` `#0e1a15` footer, `--p-copper-700` `#7a4416` WCAG AA+ accents).
 - **Typography:**
-  - Display / Headings: **`Instrument Serif`** (`400` normal + italic)
-  - Body / UI: **`Manrope`** (`300–700`)
+  - Display / Headings: **`Fraunces`** (`300–600`, light for large headings, `400` on cards and questions; italic for step numbers)
+  - Body / UI: **`DM Sans`** (`300–600`)
 - **Hero (`MountainHero.tsx`):** Full-bleed golden-sunrise Kathkuni lodge photograph (`exp-hero.jpg`) with gentle pointer drift and frosted property-type enquiry dock.
 - **Photography (`src/content/exp-visuals.ts`):** Clean high-res real client photos (`kriday-*`, `fyra-*`, `kothi-kathkuni.jpg`) lead the portfolio; bespoke editorial photographs cover all 8 service pages uniquely (no duplicate or captioned IG shots on heroes/service pages).
 

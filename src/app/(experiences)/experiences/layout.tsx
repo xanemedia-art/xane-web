@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Fraunces } from "next/font/google";
-import SmoothScroll from "@/components/SmoothScroll";
 import { expHomeKeywords, geoMetaTags, robotsMeta } from "@/lib/seo";
 import "../../globals.css";
 
@@ -58,7 +57,6 @@ export default function ExperiencesLayout({ children }: LayoutProps<"/experience
       className={`${fraunces.variable} ${dmSans.variable} antialiased`}
     >
       <body className="min-h-screen overflow-x-hidden bg-snow font-[family-name:var(--font-dm-sans)] text-pine">
-        <SmoothScroll />
         {children}
       </body>
     </html>

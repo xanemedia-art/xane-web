@@ -20,7 +20,7 @@ const t = (tone: Tone) =>
         link: "text-signal hover:text-signal-soft",
       }
     : {
-        h2: "text-balance font-serif text-[clamp(2.2rem,4.4vw,3.5rem)] font-normal leading-[1.05] tracking-[-0.02em] text-pine",
+        h2: "text-balance font-serif text-[clamp(2rem,4.1vw,3.3rem)] font-light leading-[1.06] tracking-[-0.02em] text-pine",
         muted: "text-ink-soft font-light",
         card: "t-lift rounded-xl border border-pine/10 bg-linen p-6 hover:border-copper/40 hover:shadow-[0_18px_36px_-24px_rgb(23_43_34/0.35)]",
         link: "text-copper-deep hover:text-pine",
@@ -44,11 +44,11 @@ export function Cards({ tone, items, numbered = false }: { tone: Tone; items: It
         {items.map((i, n) => (
           <li key={i.title} className="border-t border-pine/15 pt-6">
             {numbered && (
-              <span className="mb-3 block font-serif text-4xl italic tabular-nums text-copper">
+              <span className="mb-3 block font-serif text-4xl font-light italic tabular-nums text-copper">
                 {String(n + 1).padStart(2, "0")}
               </span>
             )}
-            <h3 className="font-serif text-[1.65rem] font-normal leading-tight text-pine">{i.title}</h3>
+            <h3 className="font-serif text-2xl font-normal leading-tight tracking-[-0.01em] text-pine">{i.title}</h3>
             <p className="mt-2.5 text-[0.96rem] font-light leading-relaxed text-ink-soft">{i.body}</p>
           </li>
         ))}
@@ -79,7 +79,7 @@ export function Faqs({ tone, items }: { tone: Tone; items: QA[] }) {
     <dl className={`divide-y ${tone === "media" ? "divide-line border-line" : "divide-pine/10 border-pine/10"} border-y`}>
       {items.map((f) => (
         <div key={f.q} className="grid gap-3 py-6 sm:grid-cols-[0.95fr_1.05fr] sm:gap-10">
-          <dt className={`text-base font-medium sm:text-lg ${tone === "exp" ? "font-serif text-[1.35rem] font-normal text-pine" : "text-paper"}`}>
+          <dt className={`text-base font-medium sm:text-lg ${tone === "exp" ? "font-serif font-normal text-pine" : "text-paper"}`}>
             {f.q}
           </dt>
           <dd className={`max-w-[62ch] text-sm leading-relaxed sm:text-[0.98rem] ${s.muted}`}>{f.a}</dd>
@@ -97,7 +97,7 @@ export function Related({ tone, items, base }: { tone: Tone; items: Entry[]; bas
         <li key={e.slug}>
           <Link href={`${base}/${e.slug}`} className={`${s.card} group flex h-full flex-col justify-between gap-4`}>
             <div>
-              <span className={`block ${tone === "exp" ? "font-serif text-2xl text-pine" : "font-display text-lg font-semibold text-paper"}`}>
+              <span className={`block ${tone === "exp" ? "font-serif text-xl text-pine" : "font-display text-lg font-semibold text-paper"}`}>
                 {e.title}
               </span>
               <span className={`mt-1.5 block text-sm ${s.muted}`}>{e.summary}</span>
@@ -144,7 +144,7 @@ export function CloseCta({ tone, heading, body, href, label }: { tone: Tone; hea
         <path d="M0,285 C260,245 410,185 620,205 C830,225 990,135 1230,170 C1330,184 1390,160 1440,150" fill="none" stroke="var(--p-copper-500)" strokeWidth="1" />
       </svg>
       <div className="relative">
-        <h2 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.5rem,5.4vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em]">
+        <h2 className="mx-auto max-w-3xl text-balance font-serif text-[clamp(2.2rem,5vw,4rem)] font-light leading-[1.04] tracking-[-0.02em]">
           {heading}
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-base font-light text-snow/78 sm:text-lg">{body}</p>
