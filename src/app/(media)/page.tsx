@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import MediaHero from "@/components/hero/MediaHero";
-import TiltCard from "@/components/TiltCard";
+import ClientWork from "@/components/media/ClientWork";
 import FlowDiagram from "@/components/media/FlowDiagram";
 import ServicePeekList from "@/components/media/ServicePeekList";
 import { Container, PrimaryButton, SectionHead } from "@/components/media/Kit";
 import { MediaFooter } from "@/components/media/MediaShell";
 import { Faqs } from "@/components/copy/Blocks";
-import { grouped, mediaServiceGroups, mediaServices, portfolio } from "@/content/sitemap";
+import { grouped, mediaServiceGroups, mediaServices } from "@/content/sitemap";
 import { mediaFaqs, mediaHome, mediaProcess } from "@/content/copy/media-pages";
 import { site } from "@/lib/site";
 import { areaServedSchema } from "@/lib/seo";
@@ -95,7 +94,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="top">
-        {/* 1. Minimalist Architectural Hero */}
+        {/* Night mountain opening */}
         <MediaHero
           h1={mediaHome.h1}
           sub={mediaHome.sub}
@@ -104,8 +103,23 @@ export default function Home() {
           proofFacts={proofFacts}
         />
 
-        {/* 2. Services: clean capability ledger */}
-        <section aria-labelledby="services-h" className="py-24 sm:py-28">
+        {/* Client work: real photographs, straight after the opening */}
+        <section aria-labelledby="work-h" className="py-24 sm:py-28">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <SectionHead id="work-h" heading={mediaHome.clients.heading} body={mediaHome.clients.body} />
+              <Link href="/work" className="ink-link min-h-11 text-sm font-medium text-signal">
+                See all clients <ArrowUpRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="mt-12">
+              <ClientWork />
+            </div>
+          </Container>
+        </section>
+
+        {/* Services: clean capability ledger */}
+        <section aria-labelledby="services-h" className="border-t border-line py-24 sm:py-28">
           <Container>
             <SectionHead
               id="services-h"
@@ -118,7 +132,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 3. Architecture: regenerated Taste bowtie FlowDiagram */}
+        {/* Architecture: regenerated Taste bowtie FlowDiagram */}
         <section aria-labelledby="diff-h" className="border-y border-line bg-graphite/40 py-24 sm:py-28">
           <Container className="grid items-center gap-10 xl:grid-cols-[0.68fr_1.32fr] xl:gap-14">
             <div>
@@ -138,54 +152,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 4. Clients: real property photographs */}
-        <section aria-labelledby="work-h" className="py-24 sm:py-28">
-          <Container>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHead
-                id="work-h"
-                heading={mediaHome.clients.heading}
-                body={mediaHome.clients.body}
-              />
-              <Link href="/work" className="ink-link min-h-11 text-sm font-medium text-signal">
-                See all clients <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {portfolio.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className="block h-full rounded-2xl">
-                    <TiltCard className="h-full">
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={p.image}
-                          alt={p.title}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.03]"
-                        />
-                      </div>
-                      <div className="flex items-end justify-between gap-4 p-5 sm:p-6">
-                        <div>
-                          <p className="text-xs font-medium text-steel">{p.location}</p>
-                          <p className="mt-1 font-display text-lg font-semibold tracking-[-0.02em] text-paper sm:text-xl">
-                            {p.title}
-                          </p>
-                        </div>
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-4 shrink-0 text-steel transition-[transform,color] duration-150 group-hover:translate-x-[3px] group-hover:text-signal"
-                        />
-                      </div>
-                    </TiltCard>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </section>
-
-        {/* 5. Process: numbered strictly because sequence IS the content */}
+        {/* Process: numbered strictly because sequence IS the content */}
         <section aria-labelledby="process-h" className="border-y border-line bg-graphite/40 py-24 sm:py-28">
           <Container>
             <SectionHead
@@ -201,7 +168,7 @@ export default function Home() {
               {mediaProcess.items.map((s, i) => (
                 <li key={s.title} className="relative">
                   <span className="relative z-10 flex size-11 items-center justify-center rounded-full border border-signal/70 bg-void text-xs font-semibold tabular-nums text-signal">
-                    0{i + 1}
+                    {i + 1}
                   </span>
                   <h3 className="mt-6 font-display text-xl font-semibold tracking-[-0.02em] text-paper">
                     {s.title}
@@ -213,32 +180,21 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 6. Founder (clean frame, no apologetic caption under image) */}
+        {/* Founder: words only until there is a real portrait */}
         <section aria-labelledby="about-h" className="py-24 sm:py-28">
-          <Container className="grid items-center gap-12 md:grid-cols-[300px_1fr] lg:gap-20">
-            <div className="relative aspect-[3/4] w-full max-w-[300px] overflow-hidden rounded-2xl border border-line-strong bg-graphite">
-              <Image
-                src="/images/founder.jpg"
-                alt="Minimalist dark studio placeholder for Shalimar Sharma, founder of Xane Media"
-                fill
-                sizes="300px"
-                className="object-cover"
-              />
-            </div>
-            <div>
-              <SectionHead id="about-h" heading={mediaHome.about.heading} body={mediaHome.about.body} />
-              <div className="mt-8 border-t border-line pt-6">
-                <p className="font-display text-lg font-semibold text-paper">Shalimar Sharma</p>
-                <p className="mt-0.5 text-sm text-steel">Founder, Xane Media</p>
-              </div>
-              <Link href="/about" className="ink-link mt-6 min-h-11 text-sm font-medium text-signal">
+          <Container className="grid gap-10 md:grid-cols-[1fr_auto] md:items-end lg:gap-20">
+            <SectionHead id="about-h" heading={mediaHome.about.heading} body={mediaHome.about.body} />
+            <div className="md:pb-1 md:text-right">
+              <p className="font-display text-lg font-semibold text-paper">Shalimar Sharma</p>
+              <p className="mt-0.5 text-sm text-steel">Founder, Xane Media</p>
+              <Link href="/about" className="ink-link mt-4 min-h-11 text-sm font-medium text-signal">
                 Read about the studio <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           </Container>
         </section>
 
-        {/* 7. Always-open FAQ (Taste motion.md: readable without clicks) */}
+        {/* Always-open FAQ (Taste motion.md: readable without clicks) */}
         <section aria-labelledby="faq-h" className="border-t border-line py-24 sm:py-28">
           <Container>
             <SectionHead
@@ -252,7 +208,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 8. Close */}
+        {/* Close */}
         <section aria-labelledby="close-h" className="relative overflow-hidden border-t border-line py-28 sm:py-32">
           <div
             aria-hidden="true"
